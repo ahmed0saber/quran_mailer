@@ -1,4 +1,4 @@
-export function middleware(request) {
+export function proxy(request) {
   const authHeader = request.headers.get("authorization");
   if (
     authHeader !==
