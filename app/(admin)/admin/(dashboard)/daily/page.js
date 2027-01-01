@@ -93,7 +93,7 @@ export default function DailyNotifyPage() {
           disabled={isSubmitting}
         >
           {isSubmitting ? (
-            "جاري الإرسال..."
+            "جارٍ الإرسال..."
           ) : (
             <>
               <SendIcon size={18} /> إرسال الآن

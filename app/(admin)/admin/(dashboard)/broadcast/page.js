@@ -103,7 +103,7 @@ export default function BroadcastPage() {
         />
         <button className={styles.submitBtn} disabled={isSubmitting}>
           {isSubmitting ? (
-            "جاري الإرسال..."
+            "جارٍ الإرسال..."
           ) : (
             <>
               <SendIcon size={18} /> إرسال الإشعار

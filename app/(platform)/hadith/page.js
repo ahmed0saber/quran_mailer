@@ -7,7 +7,7 @@ import styles from "@/app/components/content/style.module.css"
 import PageHeader from "@/app/components/layout/PageHeader"
 
 export const metadata = {
-    title: "الأحاديث النبوية | ذكرنى بالقرآن",
+    title: "الأحاديث النبوية | ذكرني بالقرآن",
     description: "أحاديث نبوية مع درجتها وشرحها وفوائدها.",
 }
 

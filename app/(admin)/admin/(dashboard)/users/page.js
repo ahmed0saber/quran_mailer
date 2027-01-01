@@ -289,7 +289,7 @@ function UsersPageContent() {
               onChange={(e) => setFilter(e.target.value)}
             >
               <option value="all">الكل</option>
-              <option value="verified">مُوثقين</option>
+              <option value="verified">مُوثقون</option>
               <option value="unverified">بانتظار التوثيق</option>
             </select>
           </div>
@@ -379,7 +379,7 @@ function UsersPageContent() {
                         }
                       >
                         {verifyingEmail === u.email ? (
-                          "جاري التوثيق..."
+                          "جارٍ التوثيق..."
                         ) : (
                           <>
                             <CheckCircleIcon size={16} /> توثيق
@@ -398,7 +398,7 @@ function UsersPageContent() {
                         }
                       >
                         {unverifyingEmail === u.email ? (
-                          "جاري الإلغاء..."
+                          "جارٍ الإلغاء..."
                         ) : (
                           <>
                             <CloseIcon size={16} /> إلغاء التوثيق
@@ -412,7 +412,7 @@ function UsersPageContent() {
                       disabled={deletingEmail === u.email}
                     >
                       {deletingEmail === u.email ? (
-                        "جاري الحذف..."
+                        "جارٍ الحذف..."
                       ) : (
                         <>
                           <TrashIcon size={16} /> حذف
@@ -437,7 +437,7 @@ function UsersPageContent() {
             <span className={styles.emptyIcon}>
               <InboxIcon size={48} color="#6b7693" />
             </span>
-            <p>لا يوجد مستخدمين</p>
+            <p>لا يوجد مستخدمون</p>
           </div>
         )}
       </div>
@@ -498,7 +498,7 @@ function UsersPageContent() {
                   className={styles.modalSubmitBtn}
                   disabled={isAdding}
                 >
-                  {isAdding ? "جاري الإضافة..." : "إضافة المستخدم"}
+                  {isAdding ? "جارٍ الإضافة..." : "إضافة المستخدم"}
                 </button>
                 <button
                   type="button"

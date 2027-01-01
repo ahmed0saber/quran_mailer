@@ -30,7 +30,7 @@ export async function generateMetadata({ params }) {
     const { source, surah, ayah } = await getContent(params)
 
     return {
-        title: `الآية ${ayah.number} من ${surah.name} - ${source.title} | ذكرنى بالقرآن`,
+        title: `الآية ${ayah.number} من ${surah.name} - ${source.title} | ذكرني بالقرآن`,
         description: ayah.arabic,
     }
 }
@@ -55,8 +55,8 @@ export default async function TafsirAyah({ params }) {
                         <SourceCredit source={source} reportRef={`${surahPath}/${ayah.number}`} />
                     </div>
                     <aside className={styles.articleSide}>
-                        <p className={styles.text}>لتصلك آية من القرآن يوميًا عبر بريدك الالكترونى</p>
-                        <p><Link className="btn" href="/subscribe">اشترك الان</Link></p>
+                        <p className={styles.text}>لتصلك آية من القرآن يوميًا عبر بريدك الإلكتروني</p>
+                        <p><Link className="btn" href="/subscribe">اشترك الآن</Link></p>
                     </aside>
                 </div>
                 <nav className={styles.pagination} aria-label="التنقل بين الآيات">

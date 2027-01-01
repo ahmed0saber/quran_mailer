@@ -93,7 +93,7 @@ export default function AdminHomePage() {
           </div>
           <div className={styles.statInfo}>
             <span className={styles.statValue}>{data.verifiedUsers}</span>
-            <span className={styles.statLabel}>مستخدمين مُوثقين</span>
+            <span className={styles.statLabel}>مستخدمون مُوثقون</span>
           </div>
         </div>
         <div className={styles.statCard}>
@@ -131,7 +131,7 @@ export default function AdminHomePage() {
           </div>
           <div className={styles.sectionBody}>
             {data.lastVerifiedUsers.length === 0 ? (
-              <p className={styles.emptyText}>لا يوجد مستخدمين مُوثقين</p>
+              <p className={styles.emptyText}>لا يوجد مستخدمون مُوثقون</p>
             ) : (
               data.lastVerifiedUsers.map((user, index) => (
                 <div key={index} className={styles.userItem}>
@@ -164,7 +164,7 @@ export default function AdminHomePage() {
           <div className={styles.sectionBody}>
             {data.lastUnverifiedUsers.length === 0 ? (
               <p className={styles.emptyText}>
-                لا يوجد مستخدمين بانتظار التوثيق
+                لا يوجد مستخدمون بانتظار التوثيق
               </p>
             ) : (
               data.lastUnverifiedUsers.map((user, index) => (

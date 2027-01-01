@@ -88,7 +88,7 @@ export async function POST(req) {
 
         return new Response(JSON.stringify({ 
             message: `تم الاستيراد بنجاح!`, 
-            details: `المستخدمين: ${usersImported} | السجلات: ${logsImported}`
+            details: `المستخدمون: ${usersImported} | السجلات: ${logsImported}`
         }), {
             status: 200,
             headers: { "Content-Type": "application/json" }

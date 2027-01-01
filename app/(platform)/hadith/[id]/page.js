@@ -12,7 +12,7 @@ export const generateStaticParams = () => [{ id: "4560" }]
 export async function generateMetadata({ params }) {
     const hadeeth = await getHadeeth(params.id)
 
-    return { title: `${hadeeth ? hadeeth.title : "حديث"} | ذكرنى بالقرآن` }
+    return { title: `${hadeeth ? hadeeth.title : "حديث"} | ذكرني بالقرآن` }
 }
 
 export default async function Hadeeth({ params }) {

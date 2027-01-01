@@ -51,7 +51,7 @@ export default function Navbar() {
                             {title}
                         </Link>
                     ))}
-                    <Link href="/subscribe" className={`btn ${styles.menuAction}`}>اشترك الان</Link>
+                    <Link href="/subscribe" className={`btn ${styles.menuAction}`}>اشترك الآن</Link>
                 </nav>
             </div>
         </header>

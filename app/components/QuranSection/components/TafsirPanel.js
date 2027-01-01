@@ -69,7 +69,7 @@ export default function TafsirPanel({ surah, ayah, sourceKey, onSourceChange, on
                 <button type="button" className="tafsir-panel-close" aria-label="إغلاق التفسير" onClick={onClose}>إغلاق</button>
             </div>
             <Recitation surah={surah} ayah={ayah} />
-            {!loaded && <p role="status">جاري التحميل...</p>}
+            {!loaded && <p role="status">جارٍ التحميل...</p>}
             {loaded?.hasFailed && <p role="alert">تعذر تحميل النص. اختر الآية مرة أخرى بعد قليل.</p>}
             {selected && (
                 <>

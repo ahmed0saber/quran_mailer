@@ -7,7 +7,7 @@ import styles from "@/app/components/content/style.module.css"
 import PageHeader from "@/app/components/layout/PageHeader"
 
 export const metadata = {
-    title: "المكتبة | ذكرنى بالقرآن",
+    title: "المكتبة | ذكرني بالقرآن",
     description: "كتب ومقالات وصوتيات ومرئيات وخطب إسلامية.",
 }
 

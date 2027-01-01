@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-export const metadata = { title: "الصفحة غير موجودة | ذكرنى بالقرآن" };
+export const metadata = { title: "الصفحة غير موجودة | ذكرني بالقرآن" };
 
 export default function NotFound() {
   return (

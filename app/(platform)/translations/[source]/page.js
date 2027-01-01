@@ -10,7 +10,7 @@ export const generateStaticParams = () => getQuranSources("translation").map(({ 
 const getSource = ({ source }) => getQuranSource("translation", source) || notFound()
 
 export function generateMetadata({ params }) {
-    return { title: `ترجمة المعاني ${getSource(params).languageName} | ذكرنى بالقرآن` }
+    return { title: `ترجمة المعاني ${getSource(params).languageName} | ذكرني بالقرآن` }
 }
 
 export default function TranslationSurahs({ params }) {

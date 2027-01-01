@@ -56,7 +56,7 @@ const renderEmail = ({ lang = "ar", direction = "rtl", title, preview = "", open
     <tr><td align="center" bgcolor="${COLORS.indigo}" style="background-color:${COLORS.indigo};padding:34px 24px 22px;">
         <a href="${escapeHtml(baseUrl)}" style="${TEXT_FONT}font-size:17px;font-weight:600;color:${COLORS.ivory};text-decoration:none;">
             <img src="${escapeHtml(baseUrl)}/email/rosette.png" width="56" height="56" alt="" style="display:block;margin:0 auto 10px;border:0;"/>
-            <span lang="ar" dir="rtl">ذكرنى بالقرآن</span>
+            <span lang="ar" dir="rtl">ذكرني بالقرآن</span>
         </a>
     </td></tr>
     ${opening}

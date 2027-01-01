@@ -11,7 +11,7 @@ import PageHeader from "@/app/components/layout/PageHeader"
 export async function generateMetadata({ params }) {
     const category = await getCategory({ id: params.id })
 
-    return { title: `${category ? category.title : "الأحاديث"} | ذكرنى بالقرآن` }
+    return { title: `${category ? category.title : "الأحاديث"} | ذكرني بالقرآن` }
 }
 
 export default async function HadithCategory({ params, searchParams }) {

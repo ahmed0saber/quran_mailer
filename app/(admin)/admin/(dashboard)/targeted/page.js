@@ -166,7 +166,7 @@ function TargetedMessageContent() {
     <div className={styles.container}>
       {/* Users Selection Column */}
       <div className={styles.card}>
-        <h2 className={styles.cardTitle}>المستخدمين</h2>
+        <h2 className={styles.cardTitle}>المستخدمون</h2>
         <p className={styles.subtitle}>اختر المستخدمين الذين تود إرسال الرسالة إليهم</p>
 
         <div className={styles.toolbar}>
@@ -185,7 +185,7 @@ function TargetedMessageContent() {
             onChange={(e) => setFilter(e.target.value)}
           >
             <option value="all">الكل</option>
-            <option value="verified">المُوثقين فقط</option>
+            <option value="verified">المُوثقون فقط</option>
             <option value="unverified">بانتظار التوثيق</option>
           </select>
         </div>
@@ -228,7 +228,7 @@ function TargetedMessageContent() {
               {users.length === 0 && !isLoading && (
                 <tr>
                   <td colSpan="3" style={{ textAlign: "center", color: "#535f7e" }}>
-                    لا يوجد مستخدمين
+                    لا يوجد مستخدمون
                   </td>
                 </tr>
               )}
@@ -237,7 +237,7 @@ function TargetedMessageContent() {
         </div>
 
         {isLoading && (
-          <div style={{ textAlign: "center", padding: "20px 0" }}>جاري التحميل...</div>
+          <div style={{ textAlign: "center", padding: "20px 0" }}>جارٍ التحميل...</div>
         )}
 
         {hasMore && !isLoading && (
@@ -310,7 +310,7 @@ function TargetedMessageContent() {
             disabled={isSubmitting || selectedEmails.length === 0}
           >
             {isSubmitting ? (
-              "جاري الإرسال..."
+              "جارٍ الإرسال..."
             ) : (
               <>
                 <SendIcon size={18} /> إرسال الرسالة

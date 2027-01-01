@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation"
 import { useForm } from "react-hook-form"
 import { DEFAULT_LANGUAGE, languages } from "@/app/api/data/languages"
 
-const SUCCESS_MESSAGE = "يرجي فحص البريد الالكتروني خاصتك للتحقق من صلاحيته و اتمام عملية الاشتراك في هذه الخدمة"
+const SUCCESS_MESSAGE = "يرجى فحص بريدك الإلكتروني لتأكيده وإتمام الاشتراك في هذه الخدمة"
 
 export default function SubscribeForm({ className = "" }) {
     const { register, handleSubmit, formState: { isSubmitting, errors }, setError } = useForm({ defaultValues: { language: DEFAULT_LANGUAGE } })
@@ -35,7 +35,7 @@ export default function SubscribeForm({ className = "" }) {
             isSubmitting ? (e) => e.preventDefault() : handleSubmit(subscribeByEmail)
         }>
             <label className="field">
-                <span>البريد الالكترونى</span>
+                <span>البريد الإلكتروني</span>
                 <input
                     type="email"
                     autoComplete="email"
@@ -52,7 +52,7 @@ export default function SubscribeForm({ className = "" }) {
                 </select>
             </label>
             {errors.root && <p role="alert" className="form-error">{errors.root.message}</p>}
-            <button className={isSubmitting ? "btn is-loading" : "btn"}>اشترك الان</button>
+            <button className={isSubmitting ? "btn is-loading" : "btn"}>اشترك الآن</button>
         </form>
     )
 }

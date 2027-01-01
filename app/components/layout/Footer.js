@@ -15,7 +15,7 @@ const groups = [
     {
         title: "الرسالة اليومية",
         links: [
-            { href: "/subscribe", title: "اشترك الان" },
+            { href: "/subscribe", title: "اشترك الآن" },
             { href: "/archive", title: "الرسائل السابقة" },
             { href: "/preferences", title: "لغة الرسائل" },
             { href: "/unsubscribe", title: "إلغاء الاشتراك" },
@@ -27,7 +27,7 @@ const groups = [
             { href: "/partners", title: "شركاؤنا" },
             { href: "/contact", title: "تواصل معنا" },
             { href: "https://github.com/ahmed0saber/quran_mailer", title: "ساهم في التطوير" },
-            { href: "https://www.linkedin.com/company/quran-mailer/", title: "تابعنا على لينكدان" },
+            { href: "https://www.linkedin.com/company/quran-mailer/", title: "تابعنا على لينكدإن" },
         ],
     },
 ]

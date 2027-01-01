@@ -18,7 +18,7 @@ import styles from "./style.module.css";
 
 const navLinks = [
   { href: "/admin/home", label: "الرئيسية", Icon: HomeIcon },
-  { href: "/admin/users", label: "المستخدمين", Icon: UsersIcon },
+  { href: "/admin/users", label: "المستخدمون", Icon: UsersIcon },
   { href: "/admin/logs", label: "السجلات", Icon: LogsIcon },
   { href: "/admin/broadcast", label: "الإشعارات", Icon: MailIcon },
   { href: "/admin/daily", label: "الرسائل اليومية", Icon: SendIcon },

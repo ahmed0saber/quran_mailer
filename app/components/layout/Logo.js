@@ -5,7 +5,7 @@ export default function Logo() {
     return (
         <Link href="/" className={styles.logo}>
             <span className={`rosette ${styles.logoMark}`} aria-hidden="true" />
-            ذكرنى بالقرآن
+            ذكرني بالقرآن
         </Link>
     )
 }

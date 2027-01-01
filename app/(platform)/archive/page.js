@@ -12,7 +12,7 @@ import PageHeader from "@/app/components/layout/PageHeader"
 export const dynamic = "force-dynamic"
 
 export const metadata = {
-    title: "الرسائل السابقة | ذكرنى بالقرآن",
+    title: "الرسائل السابقة | ذكرني بالقرآن",
     description: "الآيات والأحاديث التي أُرسلت في الرسالة اليومية.",
 }
 
@@ -46,8 +46,8 @@ export default async function Archive({ searchParams }) {
                     <p className={styles.text}>لا توجد رسائل بعد. ستظهر هنا كل رسالة يومية بعد إرسالها.</p>
                 )}
                 <p className={styles.text}>
-                    لتصلك الرسالة يوميًا عبر بريدك الالكترونى{" "}
-                    <Link className="text-link" href="/subscribe">اشترك الان</Link>
+                    لتصلك الرسالة يوميًا عبر بريدك الإلكتروني{" "}
+                    <Link className="text-link" href="/subscribe">اشترك الآن</Link>
                 </p>
             </section>
         </main>

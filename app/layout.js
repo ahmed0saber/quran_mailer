@@ -12,7 +12,7 @@ const urdu = Noto_Nastaliq_Urdu({ subsets: ["arabic"], variable: "--font-urdu", 
 // The shared image is opengraph-image.jpg, made by "npm run render:og"
 export const metadata = {
   metadataBase: new URL(getBaseUrl()),
-  openGraph: { type: "website", siteName: "ذكرنى بالقرآن", locale: "ar" },
+  openGraph: { type: "website", siteName: "ذكرني بالقرآن", locale: "ar" },
   twitter: { card: "summary_large_image" },
 };
 

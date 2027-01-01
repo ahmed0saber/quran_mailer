@@ -78,7 +78,7 @@ export default function LibraryPicker({ authorization, onInsert }) {
           </option>
         ))}
       </select>
-      {isLoading && <p role="status">جاري التحميل...</p>}
+      {isLoading && <p role="status">جارٍ التحميل...</p>}
       {error && <p role="alert">{error}</p>}
       {library && !isLoading && (
         <>

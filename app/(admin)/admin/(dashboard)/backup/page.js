@@ -141,8 +141,8 @@ export default function BackupPage() {
             value={exportType}
             onChange={(e) => setExportType(e.target.value)}
           >
-            <option value="all">الكل (المستخدمين والسجلات)</option>
-            <option value="users">المستخدمين فقط</option>
+            <option value="all">الكل (المستخدمون والسجلات)</option>
+            <option value="users">المستخدمون فقط</option>
             <option value="logs">السجلات فقط</option>
           </select>
         </div>
@@ -153,7 +153,7 @@ export default function BackupPage() {
           disabled={isExporting}
         >
           {isExporting ? (
-            "جاري التصدير..."
+            "جارٍ التصدير..."
           ) : (
             <>
               <DownloadIcon size={18} /> تحميل النسخة الاحتياطية
@@ -203,7 +203,7 @@ export default function BackupPage() {
             style={{ marginTop: 0 }}
           >
             {isImporting ? (
-              "جاري الاستيراد..."
+              "جارٍ الاستيراد..."
             ) : (
               <>
                 <UploadIcon size={18} /> استيراد البيانات

@@ -4,7 +4,7 @@ import styles from "@/app/components/content/style.module.css"
 import PageHeader from "@/app/components/layout/PageHeader"
 
 export const metadata = {
-    title: "استكشف | ذكرنى بالقرآن",
+    title: "استكشف | ذكرني بالقرآن",
     description: "تفسير القرآن وترجمات معانيه والأحاديث النبوية ومكتبة إسلامية.",
 }
 

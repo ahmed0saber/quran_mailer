@@ -49,7 +49,7 @@ export default function Contact() {
                     />
                 </label>
                 <label className="field">
-                    <span>البريد الالكترونى</span>
+                    <span>البريد الإلكتروني</span>
                     <input
                         type="email"
                         className='form-input'
@@ -59,7 +59,7 @@ export default function Contact() {
                     />
                 </label>
                 <label className="field">
-                    <span>ما الذى ترغب في اخبارنا به؟</span>
+                    <span>ما الذي ترغب في إخبارنا به؟</span>
                     <textarea
                         className='form-input form-textarea'
                         placeholder="اكتب رسالتك هنا..."
@@ -68,7 +68,7 @@ export default function Contact() {
                     ></textarea>
                 </label>
                 <button className={isSubmitting ? "btn is-loading" : "btn"}>
-                    ارسال
+                    إرسال
                 </button>
             </form>
         </FormPage>

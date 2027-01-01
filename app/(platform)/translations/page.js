@@ -5,7 +5,7 @@ import styles from "@/app/components/content/style.module.css"
 import PageHeader from "@/app/components/layout/PageHeader"
 
 export const metadata = {
-    title: "ترجمات معاني القرآن | ذكرنى بالقرآن",
+    title: "ترجمات معاني القرآن | ذكرني بالقرآن",
     description: "ترجمات معاني القرآن الكريم بلغات مختلفة.",
 }
 

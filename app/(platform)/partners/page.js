@@ -5,8 +5,8 @@ import styles from "@/app/components/content/style.module.css"
 import PageHeader from "@/app/components/layout/PageHeader"
 
 export const metadata = {
-    title: "شركاؤنا | ذكرنى بالقرآن",
-    description: "الجهات التي تتيح المحتوى الذي نعرضه في خدمة ذكرنى بالقرآن.",
+    title: "شركاؤنا | ذكرني بالقرآن",
+    description: "الجهات التي تتيح المحتوى الذي نعرضه في خدمة ذكرني بالقرآن.",
 }
 
 export default function Partners() {

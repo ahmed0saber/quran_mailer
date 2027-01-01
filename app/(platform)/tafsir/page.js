@@ -5,7 +5,7 @@ import styles from "@/app/components/content/style.module.css"
 import PageHeader from "@/app/components/layout/PageHeader"
 
 export const metadata = {
-    title: "تفسير القرآن | ذكرنى بالقرآن",
+    title: "تفسير القرآن | ذكرني بالقرآن",
     description: "اقرأ سور القرآن الكريم مع تفسير كل آية.",
 }
 

@@ -24,7 +24,7 @@ const getContent = async (params) => {
 export async function generateMetadata({ params }) {
     const { source, surah } = await getContent(params)
 
-    return { title: `${surah.name} - ${source.languageName} | ذكرنى بالقرآن` }
+    return { title: `${surah.name} - ${source.languageName} | ذكرني بالقرآن` }
 }
 
 export default async function TranslationSurah({ params }) {
