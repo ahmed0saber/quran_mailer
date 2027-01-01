@@ -26,7 +26,7 @@ const groups = [
         links: [
             { href: "/partners", title: "شركاؤنا" },
             { href: "/contact", title: "تواصل معنا" },
-            { href: "https://github.com/ahmed0saber/quran_mailer", title: "ساهم فى التطوير" },
+            { href: "https://github.com/ahmed0saber/quran_mailer", title: "ساهم في التطوير" },
             { href: "https://www.linkedin.com/company/quran-mailer/", title: "تابعنا على لينكدان" },
         ],
     },
@@ -57,7 +57,7 @@ export default function Footer() {
                 ))}
             </div>
             <div className={`container ${styles.footerCredits}`}>
-                <p>المحتوى الإسلامي فى هذا الموقع متاح من خلال <Link href="/partners">شركائنا</Link></p>
+                <p>المحتوى الإسلامي في هذا الموقع متاح من خلال <Link href="/partners">شركائنا</Link></p>
                 <p>أنشأ الموقع <a href="https://ahmed0saber.pages.dev" target="_blank" rel="noopener">أحمد صابر</a></p>
             </div>
         </footer>

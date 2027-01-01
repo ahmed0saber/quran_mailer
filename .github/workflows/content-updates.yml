@@ -22,17 +22,20 @@ jobs:
         node-version: 24.x
     - name: Check QuranEnc and HadeethEnc
       run: node tasks/check-content-updates.js > updates.txt
-    - name: Open an issue
+    - name: Open, update or close the issue
       env:
         GH_TOKEN: ${{ github.token }}
         TITLE: New versions of partner content are available
       run: |
+        number=$(gh issue list --state open --search "in:title \"$TITLE\"" --limit 100 --json number,title --jq "map(select(.title == \"$TITLE\"))[0].number // empty")
         if [ ! -s updates.txt ]; then
           echo "Everything is up to date"
+          if [ -n "$number" ]; then
+            gh issue close "$number" --comment "The content is up to date again."
+          fi
           exit 0
         fi
         printf '\nRun the commands above, review the changes, then publish them.\n' >> updates.txt
-        number=$(gh issue list --state open --limit 200 --json number,title --jq "map(select(.title == \"$TITLE\"))[0].number // empty")
         if [ -n "$number" ]; then
           gh issue edit "$number" --body-file updates.txt
         else

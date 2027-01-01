@@ -13,7 +13,7 @@ export const dynamic = "force-dynamic"
 
 export const metadata = {
     title: "الرسائل السابقة | ذكرنى بالقرآن",
-    description: "الآيات والأحاديث التي أُرسلت فى الرسالة اليومية.",
+    description: "الآيات والأحاديث التي أُرسلت في الرسالة اليومية.",
 }
 
 const MESSAGES_PER_PAGE = 10
@@ -31,15 +31,15 @@ export default async function Archive({ searchParams }) {
 
     return (
         <main>
-            <PageHeader title="الرسائل السابقة" lead="الآيات والأحاديث التي أُرسلت فى الرسالة اليومية." />
+            <PageHeader title="الرسائل السابقة" lead="الآيات والأحاديث التي أُرسلت في الرسالة اليومية." />
             <section className={`container ${styles.page}`}>
                 {messages.length > 0 ? (
                     <>
                         <ul className={styles.entries}>
                             {messages.map(message => <DailyMessage key={message.date} {...message} />)}
                         </ul>
-                        <SourceCredit source={messages[0].verse.source} reportRef="/archive" />
-                        <SourceCredit source={hadeethSource} reportRef="/archive" />
+                        <SourceCredit source={messages[0].verse.source} hasReport={false} />
+                        <SourceCredit source={hadeethSource} hasReport={false} />
                         <Pagination currentPage={currentPage} pagesCount={pagesCount} getHref={page => `/archive?page=${page}`} />
                     </>
                 ) : (
@@ -56,7 +56,7 @@ export default async function Archive({ searchParams }) {
 
 function DailyMessage({ date, verse, hadeeth }) {
     return (
-        <li>
+        <li id={date}>
             <h2><time dateTime={date}>{formatDay(date)}</time></h2>
             <div className={styles.entryBody}>
                 <p className={styles.arabic}>{verse.ayahs.map(({ arabic }) => arabic).join(" · ")}</p>
@@ -71,6 +71,9 @@ function DailyMessage({ date, verse, hadeeth }) {
                         <Link className="text-link" href={hadeeth.path} prefetch={false}>{hadeeth.title}</Link>
                     </p>
                 )}
+                <p className={styles.muted}>
+                    <Link className="text-link" href={`/contact?ref=${encodeURIComponent(`/archive#${date}`)}`} prefetch={false}>أبلغنا عن خطأ</Link>
+                </p>
             </div>
         </li>
     )

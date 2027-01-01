@@ -11,7 +11,7 @@ export const metadata = {
 export default function Explore() {
     return (
         <main>
-            <PageHeader title="استكشف" lead="ما وراء الرسالة اليومية: اقرأ وابحث وتعلّم فى الوقت الذي يناسبك." />
+            <PageHeader title="استكشف" lead="ما وراء الرسالة اليومية: اقرأ وابحث وتعلّم في الوقت الذي يناسبك." />
             <section className={`container ${styles.page}`}>
                 <SectionIndex />
                 <p className={styles.muted}>

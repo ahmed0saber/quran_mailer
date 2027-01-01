@@ -52,6 +52,7 @@ export default function Preferences() {
                         type="email"
                         className="form-input"
                         placeholder="example@email.com"
+                        required
                         {...register("email", { required: true })}
                     />
                 </label>

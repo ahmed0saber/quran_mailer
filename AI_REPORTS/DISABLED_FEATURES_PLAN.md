@@ -10,15 +10,15 @@ Three features are built but switched off while permissions are settled. Visitor
 | 2 | Quran recitation (E9) | IslamHouse does not hold the rights | The recitation's publisher | Reciter not chosen yet |
 | 3 | Translation audio (N8) | Not mentioned in IslamHouse's permission | admin@islamhouse.com | Not asked yet |
 
-Ask about recitation at the same time as Al-Mukhtasar, because that reply may take the longest. Keep both audio features off until there is a written yes.
+Ask about recitation at the same time as Al-Mukhtasar, because that reply may take the longest. Keep each feature off until there is a written yes.
 
 ## 1. Al-Mukhtasar tafsir
 
 **Why enable it:** readers get another respected tafsir to compare with Al-Muyassar and Al-Yaseer.
 
-**Why it is off:** IslamHouse wrote that we may use it, that its rights are limited to printing, and that the Tafsir Center does not prevent electronic publishing. They suggested writing to the Center too. This is advice, not a condition, so it could be enabled before a reply, but asking first is safer.
+**Why it is off:** IslamHouse wrote that we may use it, that its rights are limited to printing, and that the Tafsir Center does not prevent electronic publishing. They suggested writing to the Center too. This is advice from IslamHouse, not a condition, but this project waits for the Center's written agreement before enabling it, as the integration plan says.
 
-- [ ] Write to the Tafsir Center and keep the reply
+- [ ] Get the written agreement of the Tafsir Center and keep it
 - [ ] Set `enabled: true` for `arabic_mokhtasar` in `tasks/content/config.js`
 - [ ] Run `npm run import:quranenc -- arabic_mokhtasar`
 - [ ] Check `/tafsir/mokhtasar/1`, its credit, and the partners page

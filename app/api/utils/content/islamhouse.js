@@ -24,10 +24,9 @@ const isIslamHouseFile = (url) => {
     }
 }
 
-// Returns null when IslamHouse is unavailable, so the page can say so
-const getLibraryItems = async ({ type, page }) => {
+const fetchLibraryPage = async ({ type, page }) => {
     try {
-        const response = await fetch(`${ISLAMHOUSE_API}/${type}/ar/ar/${parsePage(page)}/${ITEMS_PER_PAGE}/json`, {
+        const response = await fetch(`${ISLAMHOUSE_API}/${type}/ar/ar/${page}/${ITEMS_PER_PAGE}/json`, {
             next: { revalidate: ONE_DAY },
             signal: AbortSignal.timeout(8000),
         })
@@ -52,6 +51,23 @@ const getLibraryItems = async ({ type, page }) => {
         console.error("IslamHouse library error:", error)
         return null
     }
+}
+
+// Returns null when IslamHouse is unavailable, so the page can say so
+const getLibraryItems = async ({ type, page }) => {
+    const requestedPage = parsePage(page)
+    const library = await fetchLibraryPage({ type, page: requestedPage })
+    if (library || requestedPage === 1) {
+        return library
+    }
+
+    // A page after the last one fails like an outage, so the first page tells them apart
+    const firstPage = await fetchLibraryPage({ type, page: 1 })
+    if (!firstPage || requestedPage <= firstPage.pagesCount) {
+        return null
+    }
+
+    return firstPage.pagesCount > 1 ? fetchLibraryPage({ type, page: firstPage.pagesCount }) : firstPage
 }
 
 export { libraryTypes, getLibraryType, getLibraryItems }

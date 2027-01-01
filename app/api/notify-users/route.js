@@ -1,7 +1,7 @@
 import { getLanguage, languages } from "../data/languages"
 import { getVerseKey } from "../utils/content/daily-selection"
 import { getMessageContent, getTodayMessage } from "../utils/content/get-daily-content"
-import { markDailyMessageAsSent } from "../utils/database/daily-messages"
+import { markDailyMessageAsSent, saveFailedLanguages } from "../utils/database/daily-messages"
 import { getSubscribers } from "../utils/database/subscribers"
 import { logToConsole, logToDatabase } from "../utils/loggers"
 import { sendDailyEmail } from "../utils/email/send"
@@ -22,7 +22,11 @@ export async function GET(request) {
     const getSubscribersTimeTaken = getTimeTaken()
 
     const message = await getTodayMessage()
-    const groups = languages
+    // After a partial failure, only the languages that failed are sent again
+    const languagesToSend = message.sentAt && message.failedLanguages?.length > 0
+        ? languages.filter(({ code }) => message.failedLanguages.includes(code))
+        : languages
+    const groups = languagesToSend
         .map(language => ({ language, subscribers: subscribers.filter(s => getLanguage(s.language) === language) }))
         .filter(group => group.subscribers.length > 0)
 
@@ -38,6 +42,7 @@ export async function GET(request) {
     if (isSent) {
         await markDailyMessageAsSent(message._id)
     }
+    await saveFailedLanguages({ date: message._id, failedLanguages })
 
     const totalTimeTaken = getTimeTaken()
     const sendEmailsTimeTaken = totalTimeTaken - getSubscribersTimeTaken

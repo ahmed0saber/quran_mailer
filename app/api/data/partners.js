@@ -11,7 +11,7 @@ const partners = [
         organization: "جمعية خدمة المحتوى الإسلامي باللغات",
         url: "https://islamhouse.com/ar/main",
         organizationUrl: "https://islamiccontent.org",
-        description: "يتيح لنا شريكنا محتواه مجانًا من خلال مشاريعه التالية، وهو ما نعرضه فى أقسام هذا الموقع.",
+        description: "يتيح لنا شريكنا محتواه مجانًا من خلال مشاريعه التالية، وهو ما نعرضه في أقسام هذا الموقع.",
         projects: [
             {
                 name: "QuranEnc.com",

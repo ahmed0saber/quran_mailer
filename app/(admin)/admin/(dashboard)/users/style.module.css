@@ -56,7 +56,7 @@
 }
 
 .searchInput::placeholder {
-    color: #6b7693;
+    color: var(--muted);
 }
 
 .filterBox {

@@ -1,7 +1,7 @@
 import contentSources from "../../data/content-sources.json"
 import surahs from "../../data/surahs"
 import surahAyahs from "../../data/surah-ayahs"
-import { removeBasmala } from "./ayah-text"
+import { removeAyahNumber, removeBasmala } from "./ayah-text"
 
 const getQuranSources = (type) => contentSources.quranenc.filter(source => source.type === type)
 
@@ -29,7 +29,7 @@ const getSurahContent = async ({ source, surah }) => {
         ayahs: ayahs.map((ayah, index) => ({
             number: ayah.numberInSurah,
             arabic: index === 0 && surah !== 1 ? removeBasmala(ayah.text, basmala) : ayah.text.trim(),
-            text: texts[index].text,
+            text: removeAyahNumber(texts[index].text, ayah.numberInSurah),
             footnotes: texts[index].footnotes,
         })),
     }

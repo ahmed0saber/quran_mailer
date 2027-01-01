@@ -10,7 +10,7 @@ import CheckCircleIcon from "@/app/components/icons/CheckCircleIcon";
 import ClockIcon from "@/app/components/icons/ClockIcon";
 import CloseIcon from "@/app/components/icons/CloseIcon";
 import TrashIcon from "@/app/components/icons/TrashIcon";
-import { getLanguage, languages } from "@/app/api/data/languages";
+import { getLanguage, isLanguage, languages } from "@/app/api/data/languages";
 import styles from "./style.module.css";
 
 function UsersPageContent() {
@@ -34,12 +34,16 @@ function UsersPageContent() {
   const searchParams = useSearchParams();
   const pathname = usePathname();
   const searchTimeoutRef = useRef(null);
+  // Cancels all requests of the previous filters, including "load more"
+  const requestsRef = useRef(null);
 
   // Initialize state from URL on mount
   useEffect(() => {
     const urlFilter = searchParams.get("filter");
+    const urlLanguage = searchParams.get("language");
     const urlSearch = searchParams.get("search");
     if (urlFilter) setFilter(urlFilter);
+    if (isLanguage(urlLanguage)) setLanguage(urlLanguage);
     if (urlSearch) setSearch(urlSearch);
   }, []);
 
@@ -52,7 +56,8 @@ function UsersPageContent() {
   // Sync state to URL and fetch users
   useEffect(() => {
     const controller = new AbortController();
-    // Reset and fetch whenever filter or search changes
+    requestsRef.current = controller;
+    // Reset and fetch whenever filter, language or search changes
     skipRef.current = 0;
     setUsers([]);
     setHasMore(true);
@@ -64,6 +69,12 @@ function UsersPageContent() {
       params.delete("filter");
     }
 
+    if (language !== "all") {
+      params.set("language", language);
+    } else {
+      params.delete("language");
+    }
+
     if (search) {
       params.set("search", search);
     } else {
@@ -72,12 +83,13 @@ function UsersPageContent() {
 
     router.replace(`${pathname}?${params.toString()}`);
 
-    fetchUsers({ signal: controller.signal, reset: true });
+    fetchUsers({ reset: true });
 
     return () => controller.abort({ message: "Component Unmounted!" });
   }, [filter, language, search]);
 
-  const fetchUsers = async ({ signal, reset = false } = {}) => {
+  const fetchUsers = async ({ reset = false } = {}) => {
+    const { signal } = requestsRef.current;
     setIsLoading(true);
     try {
       const currentSkip = reset ? 0 : skipRef.current;

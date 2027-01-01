@@ -4,7 +4,7 @@ const contentSources = require("../../data/content-sources.json")
 const hadeethIndex = require("../../data/hadeethenc/index.json")
 const { QURANENC_CONTENT } = require("../../../../tasks/content/config")
 const { getAyahAudioUrl } = require("./audio")
-const { removeBasmala } = require("./ayah-text")
+const { removeAyahNumber, removeBasmala } = require("./ayah-text")
 const { getCredit } = require("./credits")
 const { HADEETH_FILES_COUNT, getCategoryWithDescendants, getHadeethFile } = require("./hadeeth-helpers")
 const { normalizeForSearch } = require("./normalize")
@@ -89,6 +89,24 @@ describe("partner content - helpers", () => {
         expect(removeBasmala("بِسۡمِ ٱللَّهِ ٱلرَّحۡمَـٰنِ ٱلرَّحِیمِ الۤمۤ\n", basmala)).toBe("الۤمۤ")
         expect(removeBasmala("بِّسۡمِ ٱللَّهِ ٱلرَّحۡمَـٰنِ ٱلرَّحِیمِ وَٱلتِّینِ\n", basmala)).toBe("وَٱلتِّینِ")
         expect(removeBasmala("بَرَاۤءَةࣱ مِّنَ ٱللَّهِ\n", basmala)).toBe("بَرَاۤءَةࣱ مِّنَ ٱللَّهِ")
+    })
+
+    it("should remove only the number that a text gives to its own ayah", () => {
+        expect(removeAyahNumber("5- فجعلهم الله", 5)).toBe("فجعلهم الله")
+        expect(removeAyahNumber("27-\tثم أتبعنا", 27)).toBe("ثم أتبعنا")
+        expect(removeAyahNumber("5- فجعلهم الله", 4)).toBe("5- فجعلهم الله")
+        expect(removeAyahNumber("15- text", 5)).toBe("15- text")
+    })
+
+    it.each(contentSources.quranenc.map(({ key }) => key))("%s should only lose ayah numbers when shown", (key) => {
+        for (let surah = 1; surah <= 114; surah++) {
+            readJson(`quranenc/${key}/${surah}.json`).forEach(({ ayah, text }) => {
+                const shown = removeAyahNumber(text, ayah)
+                expect(shown.length).toBeGreaterThan(0)
+                expect(text.endsWith(shown)).toBe(true)
+                expect(shown === text).toBe(key !== "arabic_yaseer")
+            })
+        }
     })
 
     it("should keep the page inside the available pages", () => {

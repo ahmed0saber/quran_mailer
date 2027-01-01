@@ -83,8 +83,8 @@
     border: none;
 }
 
-.submitBtn:hover {
-    background: var(--indigo-900);
+.submitBtn:hover:not(:disabled) {
+    background: var(--indigo-600);
 }
 
 .submitBtn:disabled {

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import dynamic from "next/dynamic";
+import { getHadeeth, hadeethSource } from "@/app/api/utils/content/hadeethenc";
 import { getQuranSource, getSurahContent } from "@/app/api/utils/content/quranenc";
 import SectionIndex from "@/app/components/content/SectionIndex";
 import SourceCredit from "@/app/components/content/SourceCredit";
@@ -28,6 +29,7 @@ export default async function Home() {
   const source = getQuranSource("tafsir", "moyassar");
   const opening = await getAyah({ source, surah: 54, ayah: 17 });
   const sample = await getAyah({ source, surah: 13, ayah: 28 });
+  const sampleHadeeth = await getHadeeth("4191");
 
   return (
     <main>
@@ -44,7 +46,7 @@ export default async function Home() {
           </figure>
           <div className={styles.heroSubscribe}>
             <div>
-              <h1>آية من القرآن، كل يوم فى بريدك</h1>
+              <h1>آية من القرآن، كل يوم في بريدك</h1>
               <p>آية مع تفسيرها وحديث نبوي، أو مع ترجمة معانيها بلغتك. مجانًا.</p>
             </div>
             <SubscribeForm className={styles.heroForm} />
@@ -76,6 +78,16 @@ export default async function Home() {
             </h3>
             <p>{sample.text}</p>
             <SourceCredit source={source} reportRef="/tafsir/moyassar/13/28" />
+            <div className={styles.letterHadeeth}>
+              <h3>حديث اليوم</h3>
+              <blockquote>{sampleHadeeth.hadeeth}</blockquote>
+              <p>
+                <strong>الدرجة:</strong> {sampleHadeeth.grade}
+                <br />
+                <strong>التخريج:</strong> {sampleHadeeth.attribution}
+              </p>
+              <SourceCredit source={hadeethSource} reportRef={`/hadith/${sampleHadeeth.id}`} />
+            </div>
           </div>
         </article>
       </section>

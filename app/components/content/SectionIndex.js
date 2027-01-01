@@ -6,7 +6,7 @@ const sections = [
     { href: "/hadith", title: "الأحاديث", description: "أحاديث نبوية مع درجتها وشرحها وفوائدها." },
     { href: "/translations", title: "ترجمات المعاني", description: "معاني القرآن بلغات أخرى." },
     { href: "/library", title: "المكتبة", description: "كتب ومقالات وصوتيات ومرئيات وخطب." },
-    { href: "/archive", title: "الرسائل السابقة", description: "الآيات والأحاديث التي أُرسلت فى الرسالة اليومية." },
+    { href: "/archive", title: "الرسائل السابقة", description: "الآيات والأحاديث التي أُرسلت في الرسالة اليومية." },
 ]
 
 export default function SectionIndex() {

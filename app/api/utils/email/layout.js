@@ -75,7 +75,7 @@ const renderActionEmail = ({ title, text, buttonUrl, buttonText, note }) => rend
         <h1 style="${TITLE_STYLE}font-size:26px;">${escapeHtml(title)}</h1>
         <p style="${TEXT_STYLE}margin-bottom:24px;">${escapeHtml(text)}</p>
         ${renderButton(buttonUrl, buttonText)}
-        <p style="${SMALL_STYLE}">إذا لم يعمل الزر، فانسخ الرابط التالي والصقه فى متصفحك:</p>
+        <p style="${SMALL_STYLE}">إذا لم يعمل الزر، فانسخ الرابط التالي والصقه في متصفحك:</p>
         <p dir="ltr" style="${SMALL_STYLE}margin-bottom:20px;word-break:break-all;text-align:left;">${renderLink(buttonUrl, buttonUrl, COLORS.muted)}</p>
         <p style="${SMALL_STYLE}">${escapeHtml(note)}</p>`),
 })

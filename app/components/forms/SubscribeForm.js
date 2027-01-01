@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation"
 import { useForm } from "react-hook-form"
 import { DEFAULT_LANGUAGE, languages } from "@/app/api/data/languages"
 
-const SUCCESS_MESSAGE = "يرجي فحص البريد الالكتروني خاصتك للتحقق من صلاحيته و اتمام عملية الاشتراك فى هذه الخدمة"
+const SUCCESS_MESSAGE = "يرجي فحص البريد الالكتروني خاصتك للتحقق من صلاحيته و اتمام عملية الاشتراك في هذه الخدمة"
 
 export default function SubscribeForm({ className = "" }) {
     const { register, handleSubmit, formState: { isSubmitting, errors }, setError } = useForm({ defaultValues: { language: DEFAULT_LANGUAGE } })

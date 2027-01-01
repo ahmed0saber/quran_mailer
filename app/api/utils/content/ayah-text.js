@@ -13,4 +13,8 @@ const removeBasmala = (text, basmala) => {
     return startsWithBasmala ? words.slice(basmalaWords.length).join(" ") : text.trim()
 }
 
-module.exports = { removeBasmala }
+// Al-Yaseer writes the number of the ayah at the start of each text, such as "5- ".
+// The stored text stays as published. The number is only left out when shown, because we show it beside the text.
+const removeAyahNumber = (text, number) => text.replace(new RegExp(`^\\s*${number}\\s*-\\s*`), "")
+
+module.exports = { removeBasmala, removeAyahNumber }

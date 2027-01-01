@@ -11,8 +11,8 @@ The project is deployed on [Vercel](https://vercel.com/) and uses [Vercel Cron J
 ## Features
 
 - Daily email subscription service
-- Daily verse with its tafsir, and a daily hadith, without repeats until the whole list is used
-- Daily email in Arabic, or with an English, French or Urdu translation
+- Daily verse, without repeats until the whole list is used
+- Daily email in Arabic with the tafsir and a hadith, or with an English, French or Urdu translation of the verse
 - Archive of past daily messages
 - Simple and user-friendly interface
 - Ability to read Quran through website, with the tafsir or translation of any ayah

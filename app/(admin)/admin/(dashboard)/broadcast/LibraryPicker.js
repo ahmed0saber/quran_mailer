@@ -3,17 +3,19 @@
 import { useState } from "react";
 import { ISLAMHOUSE_SOURCE } from "@/app/api/data/partners";
 import { getCredit } from "@/app/api/utils/content/credits";
+import { escapeHtml } from "@/app/api/utils/content/escape-html";
 import { libraryTypes } from "@/app/api/utils/content/islamhouse";
 import styles from "./style.module.css";
 
-// The credit goes into the message with the item, as our partner asked
+// The credit goes into the message with the item, as our partner asked.
+// Broadcast messages may contain HTML, so the partner's texts are escaped here.
 const formatItem = ({ title, authors, url }) => {
   const { sourceLabel, sourceName, partnerName } = getCredit(ISLAMHOUSE_SOURCE);
 
   return [
-    title,
-    authors.join("، "),
-    url,
+    escapeHtml(title),
+    escapeHtml(authors.join("، ")),
+    escapeHtml(url),
     `${sourceLabel}: ${sourceName}`,
     `أُتيح هذا المحتوى من خلال شريكنا ${partnerName}: ${window.location.origin}/partners`,
   ]

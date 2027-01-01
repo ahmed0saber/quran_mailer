@@ -14,7 +14,7 @@ export default function Contact() {
     useEffect(() => {
         const reference = getUrlParam({ param: "ref", defaultValue: "" })
         if (/^\/[\w/#-]{1,100}$/.test(reference)) {
-            setValue("message", `بلاغ عن خطأ فى المحتوى\nالصفحة: ${window.location.origin}${reference}\nالخطأ: `)
+            setValue("message", `بلاغ عن خطأ في المحتوى\nالصفحة: ${window.location.origin}${reference}\nالخطأ: `)
         }
     }, [setValue])
 
@@ -33,7 +33,7 @@ export default function Contact() {
     return (
         <FormPage
             title="تواصل معنا"
-            lead="يسرنا أن نقرأ رأيك أو سؤالك أو بلاغك عن خطأ فى أي نص."
+            lead="يسرنا أن نقرأ رأيك أو سؤالك أو بلاغك عن خطأ في أي نص."
         >
             <form className="form" onSubmit={
                 isSubmitting ? (e) => e.preventDefault() : handleSubmit(sendContactDetails)
@@ -44,6 +44,7 @@ export default function Contact() {
                         type="text"
                         className='form-input'
                         placeholder="أدخل اسمك"
+                        required
                         {...register("username", { required: true })}
                     />
                 </label>
@@ -53,14 +54,16 @@ export default function Contact() {
                         type="email"
                         className='form-input'
                         placeholder="example@email.com"
+                        required
                         {...register("email", { required: true })}
                     />
                 </label>
                 <label className="field">
-                    <span>ما الذى ترغب فى اخبارنا به؟</span>
+                    <span>ما الذى ترغب في اخبارنا به؟</span>
                     <textarea
                         className='form-input form-textarea'
                         placeholder="اكتب رسالتك هنا..."
+                        required
                         {...register("message", { required: true })}
                     ></textarea>
                 </label>

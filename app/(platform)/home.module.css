@@ -133,6 +133,7 @@
     position: absolute;
     inset: 9px;
     border: 1px solid #d9b45f70;
+    pointer-events: none;
 }
 
 .letterBody {
@@ -145,6 +146,20 @@
 .letterBody h3 {
     font-family: var(--font-scripture), serif;
     font-size: 24px;
+}
+
+.letterHadeeth {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+}
+
+.letterHadeeth blockquote {
+    font-family: var(--font-scripture), serif;
+    font-size: 23px;
+    line-height: 2;
 }
 
 .section {

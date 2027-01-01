@@ -14,7 +14,7 @@ We welcome contributions from the community to improve Quran Mailer! If you woul
 
 If you don't have any idea about what to contribute with, here are some ideas:
 
-- **Adding Quranic Verses**: Contribute by adding references of new Quranic verses, such as `{ surah: 2, from: 255, to: 255 }`, to the [daily-verses.js](app/api/data/daily-verses.js) file. Choose short verses that are clear on their own. The text and tafsir are added automatically. Ensure verses are not duplicated.
+- **Adding Quranic Verses**: Contribute by adding references of new Quranic verses, such as `{ surah: 94, from: 5, to: 6 }`, to the [daily-verses.js](app/api/data/daily-verses.js) file. Choose short verses that are clear on their own. The text and tafsir are added automatically. Ensure verses are not duplicated.
 - **Feature Requests**: Suggest new features on the `issues` page.
 - **Bug Reports**: Report errors or bugs on the `issues` page.
 - **Issue Resolution**: Address validated issues from the `issues` page.

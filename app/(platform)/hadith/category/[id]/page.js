@@ -33,7 +33,7 @@ export default async function HadithCategory({ params, searchParams }) {
             </PageHeader>
             <section className={`container ${styles.page}`}>
                 {children.length > 0 && <CategoryLinks categories={children} />}
-                <SourceCredit source={hadeethSource} />
+                <SourceCredit source={hadeethSource} reportRef={`/hadith/category/${id}`} />
                 <HadeethList hadeeths={items} />
                 <Pagination
                     currentPage={currentPage}

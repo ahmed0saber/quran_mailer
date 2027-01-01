@@ -6,7 +6,7 @@ import PageHeader from "@/app/components/layout/PageHeader"
 
 export const metadata = {
     title: "شركاؤنا | ذكرنى بالقرآن",
-    description: "الجهات التي تتيح المحتوى الذي نعرضه فى خدمة ذكرنى بالقرآن.",
+    description: "الجهات التي تتيح المحتوى الذي نعرضه في خدمة ذكرنى بالقرآن.",
 }
 
 export default function Partners() {
@@ -34,7 +34,7 @@ export default function Partners() {
                                     <div className={styles.entryBody}>
                                         <p className={styles.text}>{project.description}</p>
                                         <p>
-                                            نستخدمه فى:{" "}
+                                            نستخدمه في:{" "}
                                             {project.usedIn.map(({ title, href }, index) => (
                                                 <span key={href}>
                                                     {index > 0 && "، "}

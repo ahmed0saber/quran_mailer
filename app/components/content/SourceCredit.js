@@ -4,7 +4,8 @@ import styles from "./style.module.css"
 
 // Shown on every feature that uses our partner's content, next to the content itself.
 // "reportRef" is the path of the content, so an error report says where the error is.
-export default function SourceCredit({ source, reportRef }) {
+// Set "hasReport" to false when each item of a list has its own report link.
+export default function SourceCredit({ source, reportRef, hasReport = true }) {
     const { title, version, sourceLabel, sourceName, url, partnerName } = getCredit(source)
 
     return (
@@ -20,8 +21,12 @@ export default function SourceCredit({ source, reportRef }) {
             <p>
                 أُتيح هذا المحتوى من خلال شريكنا{" "}
                 <Link className="text-link" href="/partners"><bdi>{partnerName}</bdi></Link>
-                {" · "}
-                <Link className="text-link" href={reportRef ? `/contact?ref=${encodeURIComponent(reportRef)}` : "/contact"}>أبلغنا عن خطأ</Link>
+                {hasReport && (
+                    <>
+                        {" · "}
+                        <Link className="text-link" href={reportRef ? `/contact?ref=${encodeURIComponent(reportRef)}` : "/contact"}>أبلغنا عن خطأ</Link>
+                    </>
+                )}
             </p>
         </aside>
     )

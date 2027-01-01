@@ -1,6 +1,6 @@
 import databaseConnection from "@/lib/mongodb"
 
-// One record per day, with the date as its id: { _id: "2027-01-31", verse, hadeethId, sentAt }
+// One record per day, with the date as its id: { _id: "2027-01-31", verse, hadeethId, sentAt, failedLanguages }
 const getCollection = () => databaseConnection.collection(process.env.DAILY_MESSAGES_MODEL || "daily_messages")
 
 const wasSent = { sentAt: { $exists: true } }
@@ -14,6 +14,11 @@ const saveDailyMessage = async ({ date, verse, hadeethId }) => {
 
 const markDailyMessageAsSent = async (date) => {
     return getCollection().updateOne({ _id: date, sentAt: { $exists: false } }, { $set: { sentAt: new Date().toISOString() } })
+}
+
+// Lets a second try on the same day reach only the languages that failed
+const saveFailedLanguages = async ({ date, failedLanguages }) => {
+    return getCollection().updateOne({ _id: date }, { $set: { failedLanguages } })
 }
 
 // From the oldest to the newest
@@ -35,4 +40,4 @@ const restoreDailyMessages = async (messages) => {
     })), { ordered: false })
 }
 
-export { getAllDailyMessages, restoreDailyMessages, saveDailyMessage, markDailyMessageAsSent, getUsedMessages, getSentMessages, getSentMessagesCount }
+export { getAllDailyMessages, restoreDailyMessages, saveDailyMessage, markDailyMessageAsSent, saveFailedLanguages, getUsedMessages, getSentMessages, getSentMessagesCount }

@@ -78,7 +78,7 @@ export default function TafsirPanel({ surah, ayah, sourceKey, onSourceChange, on
                         {selected.footnotes && <p className="tafsir-panel-footnotes">{selected.footnotes}</p>}
                     </div>
                     {audioUrl && <audio key={audioUrl} controls preload="none" src={audioUrl} />}
-                    <p><Link className="text-link" href={pagePath}>افتح فى صفحة مستقلة</Link></p>
+                    <p><Link className="text-link" href={pagePath}>افتح في صفحة مستقلة</Link></p>
                     <SourceCredit source={source} reportRef={pagePath} />
                 </>
             )}

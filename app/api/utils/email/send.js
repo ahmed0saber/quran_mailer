@@ -20,7 +20,7 @@ const sendContactEmail = async ({ username, email, message } = {}) => {
 const sendVerificationEmail = async ({ email, verificationToken, origin } = {}) => {
     const html = renderActionEmail({
         title: "خطوة واحدة وتصلك الآيات",
-        text: "مرحبًا بك. أكّد عنوان بريدك الإلكتروني لتبدأ فى استقبال الرسالة اليومية.",
+        text: "مرحبًا بك. أكّد عنوان بريدك الإلكتروني لتبدأ في استقبال الرسالة اليومية.",
         buttonUrl: generateEmailVerificationLink({ token: verificationToken, origin }),
         buttonText: "تأكيد البريد الإلكتروني",
         note: "إذا لم تقم بالتسجيل في هذه الخدمة، يمكنك تجاهل هذا البريد الإلكتروني بأمان."
