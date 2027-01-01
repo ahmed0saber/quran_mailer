@@ -1,9 +1,10 @@
 import databaseConnection from "@/lib/mongodb"
+import { DEFAULT_LANGUAGE } from "../../data/languages"
 
 const getSubscribers = async () => {
     const subscribers = await databaseConnection
         .collection(process.env.SUBSCRIBERS_MODEL)
-        .find({ isValid: true }, { projection: { _id: 0, email: 1 } })
+        .find({ isValid: true }, { projection: { _id: 0, email: 1, language: 1 } })
         .toArray()
 
     return subscribers
@@ -17,11 +18,12 @@ const getSubscriberByEmail = async (email) => {
     return subscriber
 }
 
-const addSubscriber = async ({ email, verificationToken } = {}) => {
+const addSubscriber = async ({ email, verificationToken, language = DEFAULT_LANGUAGE } = {}) => {
     return databaseConnection
         .collection(process.env.SUBSCRIBERS_MODEL).insertOne({
             email,
             verificationToken,
+            language,
             isValid: false
         })
 }
@@ -38,6 +40,12 @@ const verifySubscriberByToken = async (token) => {
         )
 
     return result
+}
+
+const setSubscriberLanguage = async ({ email, language } = {}) => {
+    return databaseConnection
+        .collection(process.env.SUBSCRIBERS_MODEL)
+        .updateOne({ email, isValid: true }, { $set: { language } })
 }
 
 const removeSubscriber = async (email) => {
@@ -82,7 +90,7 @@ const getLastUnverifiedSubscribers = async (limit = 3) => {
         .toArray()
 }
 
-const getFilteredSubscribers = async ({ filter = 'all', search = '', skip = 0, limit = 20 } = {}) => {
+const getFilteredSubscribers = async ({ filter = 'all', language = 'all', search = '', skip = 0, limit = 20 } = {}) => {
     const query = {}
 
     if (filter === 'verified') {
@@ -91,13 +99,20 @@ const getFilteredSubscribers = async ({ filter = 'all', search = '', skip = 0, l
         query.isValid = false
     }
 
+    if (language === DEFAULT_LANGUAGE) {
+        // null also matches subscribers from before the language option
+        query.language = { $in: [DEFAULT_LANGUAGE, null] }
+    } else if (language !== 'all') {
+        query.language = language
+    }
+
     if (search) {
         query.email = { $regex: search, $options: 'i' }
     }
 
     const subscribers = await databaseConnection
         .collection(process.env.SUBSCRIBERS_MODEL)
-        .find(query, { projection: { _id: 0, email: 1, isValid: 1 } })
+        .find(query, { projection: { _id: 0, email: 1, isValid: 1, language: 1 } })
         .sort({ _id: -1 })
         .skip(skip)
         .limit(limit)
@@ -151,6 +166,7 @@ export {
     getSubscriberByEmail,
     addSubscriber,
     verifySubscriberByToken,
+    setSubscriberLanguage,
     removeSubscriber,
     getSubscribersCount,
     getVerifiedSubscribersCount,

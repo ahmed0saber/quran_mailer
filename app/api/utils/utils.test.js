@@ -1,5 +1,5 @@
 const { generateEmailVerificationLink } = require("./email/utils");
-const { getRandomItemFromArray, generateRandomToken } = require("./helpers");
+const { getRandomItemFromArray, generateRandomToken, generateHmacToken, generatePreferencesToken } = require("./helpers");
 const { startMeasuringTime } = require("./measure-time");
 
 describe('unit testing - getRandomItemFromArray', () => {
@@ -11,8 +11,8 @@ describe('unit testing - getRandomItemFromArray', () => {
 });
 
 describe('integration testing - get random item from verses array', () => {
-    it('should return a random verse from the verses array', () => {
-        const verses = require('../data/verses');
+    it('should return a random verse from the daily verses', () => {
+        const verses = require('../data/daily-verses');
         const item = getRandomItemFromArray(verses);
         expect(verses).toContain(item);
     });
@@ -71,5 +71,29 @@ describe('integration testing - should correctly generate random token then gene
         const expectedPrefix = 'http://localhost:3000/api/verify-email?token=';
         expect(link.startsWith(expectedPrefix)).toBeTruthy();
         expect(link.slice(expectedPrefix.length)).toBe(token);
+    });
+});
+
+describe('unit testing - generatePreferencesToken', () => {
+    const originalSecret = process.env.UNSUBSCRIBE_SECRET;
+    beforeAll(() => { process.env.UNSUBSCRIBE_SECRET = 'test-secret'; });
+    afterAll(() => {
+        if (originalSecret === undefined) {
+            delete process.env.UNSUBSCRIBE_SECRET;
+        } else {
+            process.env.UNSUBSCRIBE_SECRET = originalSecret;
+        }
+    });
+
+    it('should not be usable to unsubscribe', () => {
+        const email = 'user@example.com';
+        expect(generatePreferencesToken({ email, language: 'en' })).not.toBe(generateHmacToken(email));
+    });
+
+    it('should be valid only for its own email and language', () => {
+        const token = generatePreferencesToken({ email: 'user@example.com', language: 'en' });
+        expect(generatePreferencesToken({ email: 'user@example.com', language: 'fr' })).not.toBe(token);
+        expect(generatePreferencesToken({ email: 'other@example.com', language: 'en' })).not.toBe(token);
+        expect(generatePreferencesToken({ email: 'user@example.com', language: 'en' })).toBe(token);
     });
 });

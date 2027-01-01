@@ -21,8 +21,8 @@ export default function Home() {
         <div className="container">
           <h1>خدمة إرسال آيات قرآنية عبر البريد الالكتروني</h1>
           <p>
-            إشترك فى خدمتنا مجانا لتصلك بعض آيات القرآن بشكل دوري عبر بريدك
-            الالكتروني
+            إشترك فى خدمتنا مجانا لتصلك يوميا آية من القرآن مع تفسيرها وحديث
+            نبوي عبر بريدك الالكتروني
           </p>
           <div className="btns-container">
             <Link href="./subscribe/" className="btn-primary">

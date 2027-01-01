@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { getQuranSource, getSurahContent, getSurahNumber } from "@/app/api/utils/content/quranenc"
+import Recitation from "@/app/components/content/Recitation"
 import SourceCredit from "@/app/components/content/SourceCredit"
 import styles from "@/app/components/content/style.module.css"
 
@@ -42,10 +43,11 @@ export default async function TafsirAyah({ params }) {
             <section className={`container ${styles.page}`}>
                 <h1 className="heading-primary">الآية {ayah.number} من {surah.name}</h1>
                 <p className={styles.arabic}>{ayah.arabic}</p>
+                <Recitation surah={surah.number} ayah={ayah.number} />
                 <h2>{source.title}</h2>
                 <p className={styles.text}>{ayah.text}</p>
                 {ayah.footnotes && <p className={styles.footnotes}>{ayah.footnotes}</p>}
-                <SourceCredit source={source} />
+                <SourceCredit source={source} reportRef={`${surahPath}/${ayah.number}`} />
                 <nav className={styles.pagination} aria-label="التنقل بين الآيات">
                     {ayah.number > 1 && <Link className={styles.chip} href={`${surahPath}/${ayah.number - 1}`}>الآية السابقة</Link>}
                     <Link className={styles.chip} href={surahPath}>السورة كاملة</Link>

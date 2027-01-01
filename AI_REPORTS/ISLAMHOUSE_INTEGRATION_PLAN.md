@@ -2,7 +2,7 @@
 
 How Quran Mailer can use content from QuranEnc.com, HadeethEnc.com and IslamHouse.com: what to build, in which files, and in what order.
 
-- **Status:** group 1 is built, except N7 and N8, which are switched off until permission arrives. Group 2 is not started.
+- **Status:** group 1 is built, except N7 and N8, which are switched off until permission arrives. Group 2 is built, except E9, which is ready but switched off for the same reason.
 - **Sources checked:** 2027-01-01
 - **Permission:** IslamHouse gave written permission by email, with no contract or fee. Keep that email.
 
@@ -33,15 +33,15 @@ Effort: S = small, M = medium, L = large, relative to each other.
 
 | # | Feature | What it changes | Effort | Needs | Status |
 |---|---|---|---|---|---|
-| E1 | More daily verses, with one consistent tafsir | Daily email | M | N1, N2 | Ready |
-| E2 | Hadith of the day | Daily email | S | N3, E1 | Ready |
-| E3 | Tafsir in the Quran reader | Home page reader | S | N1 | Ready |
-| E4 | Translations in the Quran reader | Home page reader | S | N4, E3 | Ready |
-| E5 | Translated emails and language choice | Subscribe form, subscriber data, email | L | N4, E1 | Ready |
-| E6 | Library picker for broadcasts | Admin broadcast page | S | N5 | Ready |
-| E7 | Report a content error | Contact page | S | – | Ready |
-| E8 | Daily message archive | New page, but it needs the records from E1 | M | E1 | Ready |
-| E9 | Arabic recitation | Reader, email | M | – | Needs the publisher's permission |
+| E1 | More daily verses, with one consistent tafsir | Daily email | M | N1, N2 | Done, except growing the list (still 79) |
+| E2 | Hadith of the day | Daily email | S | N3, E1 | Done |
+| E3 | Tafsir in the Quran reader | Home page reader | S | N1 | Done |
+| E4 | Translations in the Quran reader | Home page reader | S | N4, E3 | Done |
+| E5 | Translated emails and language choice | Subscribe form, subscriber data, email | L | N4, E1 | Done |
+| E6 | Library picker for broadcasts | Admin broadcast page | S | N5 | Done |
+| E7 | Report a content error | Contact page | S | – | Done |
+| E8 | Daily message archive | New page, but it needs the records from E1 | M | E1 | Done |
+| E9 | Arabic recitation | Reader, verse pages, email | M | – | Built, off: choose a reciter and get permission |
 
 **Credit rule for every feature:** each page, section or email that uses this content must show its credit there, next to the content: the title, version, source or publisher, and our partner's name with a link to `/partners`. On pages, use `app/components/content/SourceCredit.js`. In emails, build the same lines with `app/api/utils/content/credits.js`. A feature without its credit is not finished.
 
@@ -55,7 +55,7 @@ Effort: S = small, M = medium, L = large, relative to each other.
 | Translation credit | Name + version + "Source: QuranEnc.com" |
 | Hadith credit | "Source: HadeethEnc.com", with the grade and attribution |
 | Show the verse with its **full** translation | Never truncate a translation; include its footnotes. |
-| Tafsir in full **or** through "read more" | Full if short, otherwise only a link to the verse page (N2). Do not show a cut-off excerpt. |
+| Tafsir in full **or** through "read more" | Always in full, with a link to the verse page (N2). |
 | Check for newer versions regularly | Weekly check (N6) |
 | Report errors to admin@islamhouse.com | E7 |
 
@@ -71,14 +71,14 @@ The credit must not suggest that IslamHouse reviewed or endorses Quran Mailer. T
 
 Al-Muyassar and Al-Mukhtasar are credited to their publishers, **not** to QuranEnc. All three are complete (6,236 ayahs, none empty). Al-Muyassar is suggested as the default because it is concise: its median length is 191 characters, against 221 for Al-Yaseer.
 
-## 3. Current code that affects the plan
+## 3. How the daily email works now
 
-- `app/api/data/verses.js` has 79 hand-written entries. Their tafsir links point to several websites, and one is over 3,000 characters long.
-- `sendDailyEmail` in `app/api/utils/email/send.js` picks a verse with `Math.random()`, so verses can repeat on consecutive days.
-- All subscribers get one shared BCC email, so nothing in it can be personal yet.
-- `app/api/notify-users/route.js` sets `maxDuration = 10`. The daily job should read stored content, not call outside APIs.
-- `tasks/get-surah-ayahs.js` already imports Quran text by script. N1 follows the same pattern.
-- Jest runs without an ESM setup, so logic we want to test should use `module.exports`, like `app/api/utils/helpers.js`.
+1. `app/api/notify-users/route.js` runs once a day, or when the admin sends manually.
+2. `app/api/utils/content/get-daily-content.js` picks the verse and hadith used longest ago, and stores them under today's date. Sending again on the same day repeats them.
+3. Subscribers are grouped by language, and each group gets one BCC email built by `app/api/utils/email/daily-template.js`.
+4. If one language fails, the others are still sent. The log and the admin page name the language that failed.
+
+All texts come from stored content, so no outside content API is called while sending.
 
 ## 4. Group 1: new features (built)
 
@@ -110,103 +110,32 @@ After the Tafsir Center agrees: set `enabled: true` for `arabic_mokhtasar` in `t
 
 Ask IslamHouse two things: whether we may link to the audio files, and whether they contain any Arabic recitation. If they agree, set `audioEnabled: true` for the English and French translations in both `tasks/content/config.js` and `app/api/data/content-sources.json`.
 
-## 5. Group 2: extend current features
+## 5. Group 2: extend current features (built)
 
-### E1. More daily verses, with one consistent tafsir
+| # | What changed | Main files |
+|---|---|---|
+| E1 | No repeats until the list is used up; Al-Muyassar for every verse; links to the verse page | `app/api/data/daily-verses.js`, `app/api/utils/content/daily-selection.js`, `app/api/utils/database/daily-messages.js` |
+| E2 | A full hadith with its grade, attribution and source in the Arabic email | `app/api/data/daily-hadeeths.js` (571 hadiths) |
+| E3, E4 | Clicking an ayah in the reader opens its tafsir or translation | `app/components/QuranSection/components/TafsirPanel.js`, `app/api/quran-content/` |
+| E5 | Email in Arabic, English, French or Urdu; `/preferences` changes it through a signed link | `app/api/data/languages.js`, `app/api/preferences/`, `app/api/preferences-request/` |
+| E6 | The broadcast page can insert a library item with its credit | `app/(admin)/admin/(dashboard)/broadcast/LibraryPicker.js`, `app/api/admin/library/` |
+| E7 | "Report an error" links open the contact form with the page filled in | `app/(platform)/contact/page.js`, `app/components/content/SourceCredit.js` |
+| E8 | `/archive` lists the messages sent after E1 goes live | `app/(platform)/archive/page.js` |
+| E9 | Player in the reader and verse pages, link in the email; off | `app/api/data/recitation.js`, `app/components/content/Recitation.js` |
 
-**New files**
-- `app/api/data/daily-verses.js`: references only, such as `{ surah: 2, from: 155, to: 157 }`.
-- `app/api/utils/content/get-daily-content.js`: picks today's verse and loads its text, tafsir and credit.
-- `app/api/utils/content/escape-html.js`: escapes text before it goes into an email.
-- `app/api/utils/database/daily-messages.js`: one record per date with what was sent.
+### Notes
 
-**Changed files**
-- `app/api/utils/email/send.js`: `sendDailyEmail` receives the content instead of choosing it; add the credit under the tafsir; point "read more" and the share links to the N2 verse page (`/tafsir/moyassar/<surah>/<ayah>`).
-- `app/api/notify-users/route.js`: get today's content, then send; log the verse reference.
-- `app/api/data/verses.js`: convert its 79 entries to references, then remove it.
-- `app/api/utils/utils.test.js`: one test imports `verses.js`.
-- `.env.local.example`, `README.md`: add `DAILY_MESSAGES_MODEL`; update the instructions for contributing verses.
+- **Verses:** the list still has the original 79 entries, now as references. Four of them (2:286, 14:7, 35:28, 53:32) used to quote part of the ayah and now show all of it. Adding more needs someone qualified to review them; aim for 365.
+- **Hadiths:** all are from "الفضائل والآداب", graded "صحيح" or "حسن", and 300 characters or fewer.
+- **Other languages:** these emails have the verse and its translation, without a hadith, because only Arabic hadiths are imported.
+- **Existing subscribers:** no migration is needed. A subscriber without a language gets Arabic.
+- **Database:** the daily record uses a new collection, `daily_messages`, which MongoDB creates by itself. `DAILY_MESSAGES_MODEL` can change its name. It is included in the full backup.
+- **Add a language:** import its translation, then add it to `app/api/data/languages.js`.
+- **Error reports:** review them first, then forward real ones to admin@islamhouse.com. They are not forwarded automatically, because the contact form is public.
 
-**Rules**
-- Reuse today's record if it exists, so the admin's manual send repeats the same verse. Otherwise pick the verse used longest ago.
-- Do not pick from all 6,236 ayahs: many depend on the verses around them. IslamHouse has no ready selection and suggests short verses. Build a list, have someone qualified review it, and aim for 365 entries.
-- Six current entries are ranges written in reverse (such as `27-26`). Convert them by hand and check each one.
-- For a range, show the tafsir of every ayah in it.
+### E9. Switch on recitation
 
-**Done when:** no verse repeats until the list is used up, and every email shows the tafsir's publisher and version.
-
-### E2. Hadith of the day
-
-**Changed files**
-- `app/api/utils/content/get-daily-content.js`: pick a hadith with the same no-repeat rule as E1.
-- `app/api/utils/email/send.js`: add a hadith section under the verse.
-- `app/(platform)/subscribe/page.js`, `app/(platform)/page.js`: mention the hadith.
-
-2,203 hadiths have a text of 300 characters or fewer, and IslamHouse says all of them suit a daily message. Start with short ones from "الفضائل والآداب" (category 5). Filter by length; never cut a hadith. Show the full hadith, grade, attribution and source in the email, and link to its N3 page for the explanation.
-
-### E3. Tafsir in the Quran reader
-
-**New files**
-- `app/api/tafsir/[key]/[surah]/route.js`: allow only known keys and surahs 1–114; add cache headers.
-- `app/components/QuranSection/components/TafsirPanel.js`
-
-**Changed files**
-- `app/components/QuranSection/components/Ayah.js`: a click currently only highlights the ayah; make it open the tafsir too.
-- `app/components/QuranSection/QuranSection.js`: track the selected ayah and load the tafsir on first use.
-- `app/components/QuranSection/style.css`: panel styles; hide the panel when printing.
-
-### E4. Translations in the Quran reader
-
-Add a language menu to `app/components/QuranSection/QuranSection.js` and reuse the E3 route for translation keys. Show footnotes and the credit in the panel.
-
-### E5. Translated emails and language choice
-
-**New files**
-- `app/api/data/languages.js`: language, direction, translation key and email wording.
-- `app/(platform)/preferences/page.js`: request a link to change language.
-- `app/api/preferences-request/route.js`, `app/api/preferences/route.js`: email a signed link, then save. This mirrors the unsubscribe flow.
-
-**Changed files**
-- `app/(platform)/subscribe/page.js`: language menu.
-- `app/api/subscribe/route.js`: validate and save the language. An existing address currently gets a silent success, so a new choice would be ignored; direct those users to preferences.
-- `app/api/utils/database/subscribers.js`: save `language`; return it from `getSubscribers`; treat a missing value as `ar`.
-- `app/api/notify-users/route.js`: group subscribers and send one BCC email per language.
-- `app/api/utils/email/send.js`: move the wording out of the template; support left-to-right.
-- `app/api/utils/helpers.js`: include the purpose in the signed value, so a preferences link cannot be used to unsubscribe.
-- `app/(admin)/admin/(dashboard)/users/page.js`, `app/api/admin/users/route.js`: show and filter by language.
-
-**Notes**
-- Existing subscribers keep receiving Arabic and need no migration. Backup already exports and restores every subscriber field.
-- Show the Arabic verse, the full translation, its footnotes, and the name, version and "Source: QuranEnc.com".
-- If one language fails to send, the others should still go out, and the log should say which failed.
-- Check Gmail's sending limits and the 10-second limit before adding more languages.
-
-### E6. Library picker for broadcasts
-
-**New files**
-- `app/api/admin/library/route.js`: returns a list by type and page, using the N5 helper. `middleware.js` already protects it.
-
-**Changed files**
-- `app/(admin)/admin/(dashboard)/broadcast/page.js`: a picker that inserts the title, author, link and "المصدر: IslamHouse.com", for example on Fridays or in Ramadan.
-
-### E7. Report a content error
-
-**Changed files**
-- `app/(platform)/contact/page.js`: accept a reference in the link, such as `?ref=2:255`, and prefill the message.
-- The N2, N3 and N4 pages and the daily email: add a "report an error" link.
-
-Review reports first, then forward real ones to admin@islamhouse.com. Do not forward automatically: the contact form is public. Until this is built, the new pages can link to the current contact page.
-
-### E8. Daily message archive
-
-**New files**
-- `app/(platform)/archive/page.js`: past messages from the E1 records, linking to the verse and hadith pages.
-
-It is a new page, but it sits in this group because the daily email must first record what it sends. It covers only messages sent after E1 goes live.
-
-### E9. Arabic recitation
-
-IslamHouse cannot license Quran recitations. Choose a reciter, get the publisher's permission, and only then add a player to the reader and a link in the email.
+IslamHouse cannot license Quran recitations. Choose a reciter and get the publisher's permission, then fill in `app/api/data/recitation.js` and set `audioEnabled: true`. The files must be named by surah and ayah, such as `002255.mp3`.
 
 ## 6. What depends on what
 
@@ -239,9 +168,9 @@ N9, E7, E9: independent
 
 | Item | Who | Blocks |
 |---|---|---|
-| Confirm Al-Muyassar as the default tafsir (used now in `/tafsir`) | Project owner | E1, E3 |
-| Choose the first email language after Arabic | Project owner | E5 |
-| Find someone qualified to review the verse list | Project owner | Growing the list in E1 |
+| Confirm Al-Muyassar as the default tafsir (used in `/tafsir`, the reader and the email) | Project owner | – |
+| Have native speakers review the English, French and Urdu email wording | Project owner | – |
+| Find someone qualified to review new verses | Project owner | Growing the list in E1 |
 | Ask for permission to use Al-Mukhtasar | Tafsir Center for Quranic Studies | N7 |
 | Ask about translation audio | IslamHouse | N8 |
 | Ask for permission to use a recitation | The recitation's publisher | E9 |

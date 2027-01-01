@@ -1,3 +1,4 @@
+import { isLanguage } from "../../data/languages"
 import { getFilteredSubscribers, getSubscriberByEmail, addVerifiedSubscriber } from "../../utils/database/subscribers"
 
 export const dynamic = 'force-dynamic'
@@ -6,10 +7,12 @@ export async function GET(req) {
     try {
         const filter = req.nextUrl.searchParams.get("filter") || "all"
         const search = req.nextUrl.searchParams.get("search") || ""
+        const language = req.nextUrl.searchParams.get("language")
         const skip = parseInt(req.nextUrl.searchParams.get("skip") || "0")
 
         const { subscribers, total } = await getFilteredSubscribers({
             filter,
+            language: isLanguage(language) ? language : 'all',
             search,
             skip,
             limit: 20

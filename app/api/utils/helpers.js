@@ -16,4 +16,9 @@ const generateHmacToken = (data) => {
     return createHmac('sha256', process.env.UNSUBSCRIBE_SECRET).update(data).digest('hex')
 }
 
-module.exports = { getRandomItemFromArray, generateRandomToken, generateHmacToken }
+// The signed value names its purpose, so this token cannot be used to unsubscribe
+const generatePreferencesToken = ({ email, language }) => {
+    return generateHmacToken(JSON.stringify({ purpose: "preferences", email, language }))
+}
+
+module.exports = { getRandomItemFromArray, generateRandomToken, generateHmacToken, generatePreferencesToken }

@@ -20,13 +20,15 @@ const partners = [
                 usedIn: [
                     { title: "التفسير", href: "/tafsir" },
                     { title: "ترجمات المعاني", href: "/translations" },
+                    { title: "قارئ القرآن", href: "/" },
+                    { title: "الرسالة اليومية", href: "/archive" },
                 ],
             },
             {
                 name: "HadeethEnc.com",
                 url: "https://hadeethenc.com/ar/home",
                 description: "الأحاديث النبوية مع درجتها وشرحها وفوائدها.",
-                usedIn: [{ title: "الأحاديث", href: "/hadith" }],
+                usedIn: [{ title: "الأحاديث", href: "/hadith" }, { title: "الرسالة اليومية", href: "/archive" }],
             },
             {
                 name: "IslamHouse.com",

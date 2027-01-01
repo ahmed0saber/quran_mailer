@@ -3,12 +3,15 @@
 import { useEffect, useState } from 'react';
 import normalizeArabic from './arabic-normalizer';
 import Ayah from './components/Ayah';
+import TafsirPanel from './components/TafsirPanel';
 import './style.css';
 
 export default function QuranSection() {
     const [surahs, setSurahs] = useState([]);
     const [selectedSurah, setSelectedSurah] = useState(null);
     const [searchQuery, setSearchQuery] = useState("");
+    const [selectedAyah, setSelectedAyah] = useState(null);
+    const [sourceKey, setSourceKey] = useState("arabic_moyassar");
 
     useEffect(() => {
         const fetchSurahs = async () => {
@@ -35,7 +38,7 @@ export default function QuranSection() {
             }
 
             document.body.classList.add("quran-popup-disable-scroll");
-            setSelectedSurah(data);
+            setSelectedSurah({ ...data, number: index + 1 });
         } catch (error) {
             console.error("Error fetching surah details:", error);
         }
@@ -43,7 +46,19 @@ export default function QuranSection() {
 
     const closePopup = () => {
         setSelectedSurah(null);
+        setSelectedAyah(null);
         document.body.classList.remove("quran-popup-disable-scroll");
+    };
+
+    // Opens the tafsir when an ayah is highlighted, and closes it when that ayah is clicked again
+    const handleAyahHighlight = ({ ayah, isHighlighted, element }) => {
+        if (isHighlighted) {
+            setSelectedAyah(ayah);
+            // Wait for the panel to open, then move the ayah out from under it
+            requestAnimationFrame(() => element.scrollIntoView({ block: "nearest" }));
+        } else {
+            setSelectedAyah(null);
+        }
     };
 
     useEffect(() => {
@@ -68,7 +83,7 @@ export default function QuranSection() {
                     )
                 ))}
             </div>
-            <div className={["quran-section-popup", selectedSurah && "active"].join(" ")}>
+            <div className={["quran-section-popup", selectedSurah && "active", selectedAyah && "has-panel"].join(" ")}>
                 <div className="modal-icons">
                     <i onClick={closePopup}>
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"
@@ -85,13 +100,22 @@ export default function QuranSection() {
                 </div>
                 {selectedSurah ? (
                     <div className="popup-content">
-                        <div class="surah-name">
+                        <div className="surah-name">
                             <h2>{selectedSurah.name}</h2>
                         </div>
-                        {selectedSurah.ayahs.map(ayah => <Ayah ayah={ayah} />)}
+                        {selectedSurah.ayahs.map(ayah => <Ayah key={ayah.numberInSurah} ayah={ayah} isSelected={ayah.numberInSurah === selectedAyah} onHighlight={handleAyahHighlight} />)}
                     </div>
                 ) : null}
             </div>
+            {selectedSurah && selectedAyah && (
+                <TafsirPanel
+                    surah={selectedSurah.number}
+                    ayah={selectedAyah}
+                    sourceKey={sourceKey}
+                    onSourceChange={setSourceKey}
+                    onClose={() => setSelectedAyah(null)}
+                />
+            )}
         </section>
     )
 }

@@ -1,4 +1,5 @@
 import databaseConnection from "@/lib/mongodb";
+import { getAllDailyMessages, restoreDailyMessages } from "../../utils/database/daily-messages";
 
 export const dynamic = 'force-dynamic';
 
@@ -22,6 +23,10 @@ export async function GET(req) {
                 .find({}, { projection: { _id: 0 } })
                 .toArray();
             data.logs = logs;
+        }
+
+        if (type === "all") {
+            data.dailyMessages = await getAllDailyMessages();
         }
 
         return new Response(JSON.stringify(data), {
@@ -74,6 +79,11 @@ export async function POST(req) {
                 .insertMany(payload.logs, { ordered: false });
                 
             logsImported = result.insertedCount || 0;
+        }
+
+        // Import the record of the daily messages, so verses are not repeated after a restore
+        if (Array.isArray(payload.dailyMessages) && payload.dailyMessages.length > 0) {
+            await restoreDailyMessages(payload.dailyMessages);
         }
 
         return new Response(JSON.stringify({ 

@@ -26,7 +26,7 @@ export default async function Hadeeth({ params }) {
                 <h1 className="heading-primary">{hadeeth.title}</h1>
                 <p className={styles.arabic} style={{ whiteSpace: "pre-line" }}>{hadeeth.hadeeth}</p>
                 <p className={styles.text}>{`الدرجة: ${hadeeth.grade}\nالتخريج: ${hadeeth.attribution}`}</p>
-                <SourceCredit source={{ ...hadeethSource, url: `https://hadeethenc.com/ar/browse/hadith/${hadeeth.id}` }} />
+                <SourceCredit source={{ ...hadeethSource, url: `https://hadeethenc.com/ar/browse/hadith/${hadeeth.id}` }} reportRef={`/hadith/${hadeeth.id}`} />
 
                 <h2>الشرح</h2>
                 <p className={styles.text}>{hadeeth.explanation}</p>

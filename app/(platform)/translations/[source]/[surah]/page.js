@@ -38,7 +38,7 @@ export default async function TranslationSurah({ params }) {
                     <Link className={styles.chip} href={basePath}>كل السور</Link>
                     <Link className={styles.chip} href="/translations">كل اللغات</Link>
                 </nav>
-                <SourceCredit source={source} />
+                <SourceCredit source={source} reportRef={`${basePath}/${surah.number}`} />
                 <div>
                     {surah.ayahs.map(({ number, arabic, text, footnotes }) => {
                         const audioUrl = getAyahAudioUrl({ source, surah: surah.number, ayah: number })
@@ -56,7 +56,7 @@ export default async function TranslationSurah({ params }) {
                         )
                     })}
                 </div>
-                <SourceCredit source={source} />
+                <SourceCredit source={source} reportRef={`${basePath}/${surah.number}`} />
                 <SurahNavigation basePath={basePath} surah={surah.number} />
             </section>
         </main>

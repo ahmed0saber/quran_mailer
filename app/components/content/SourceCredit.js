@@ -3,7 +3,8 @@ import { getCredit } from "@/app/api/utils/content/credits"
 import styles from "./style.module.css"
 
 // Shown on every feature that uses our partner's content, next to the content itself
-export default function SourceCredit({ source }) {
+// "reportRef" is the path of the content, so an error report says where the error is
+export default function SourceCredit({ source, reportRef }) {
     const { title, version, sourceLabel, sourceName, url, partnerName } = getCredit(source)
 
     return (
@@ -21,7 +22,7 @@ export default function SourceCredit({ source }) {
                 أُتيح هذا المحتوى من خلال شريكنا{" "}
                 <Link href="/partners"><bdi>{partnerName}</bdi></Link>
                 {" · "}
-                <Link href="/contact">أبلغنا عن خطأ</Link>
+                <Link href={reportRef ? `/contact?ref=${encodeURIComponent(reportRef)}` : "/contact"}>أبلغنا عن خطأ</Link>
             </p>
         </aside>
     )

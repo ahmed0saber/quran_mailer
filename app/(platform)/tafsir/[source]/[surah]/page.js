@@ -46,7 +46,7 @@ export default async function TafsirSurah({ params }) {
                     ))}
                     <Link className={styles.chip} href="/tafsir">كل السور</Link>
                 </nav>
-                <SourceCredit source={source} />
+                <SourceCredit source={source} reportRef={`${basePath}/${surah.number}`} />
                 <div>
                     {surah.ayahs.map(({ number, arabic, text, footnotes }) => (
                         <article key={number} className={styles.ayahBlock}>
@@ -61,7 +61,7 @@ export default async function TafsirSurah({ params }) {
                         </article>
                     ))}
                 </div>
-                <SourceCredit source={source} />
+                <SourceCredit source={source} reportRef={`${basePath}/${surah.number}`} />
                 <SurahNavigation basePath={basePath} surah={surah.number} />
             </section>
         </main>

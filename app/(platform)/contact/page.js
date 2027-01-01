@@ -1,11 +1,21 @@
 'use client'
 
 import { useRouter } from 'next/navigation'
+import { useEffect } from 'react'
 import { useForm } from "react-hook-form"
+import { getUrlParam } from '@/utils/url'
 
 export default function Contact() {
-    const { register, handleSubmit, formState: { isSubmitting } } = useForm()
+    const { register, handleSubmit, setValue, formState: { isSubmitting } } = useForm()
     const router = useRouter()
+
+    // "Report an error" links say which page the error is on
+    useEffect(() => {
+        const reference = getUrlParam({ param: "ref", defaultValue: "" })
+        if (/^\/[\w/#-]{1,100}$/.test(reference)) {
+            setValue("message", `بلاغ عن خطأ فى المحتوى\nالصفحة: ${window.location.origin}${reference}\nالخطأ: `)
+        }
+    }, [setValue])
 
     async function sendContactDetails(data) {
         await fetch("/api/contact", {

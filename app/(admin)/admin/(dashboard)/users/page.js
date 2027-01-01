@@ -10,6 +10,7 @@ import CheckCircleIcon from "@/app/components/icons/CheckCircleIcon";
 import ClockIcon from "@/app/components/icons/ClockIcon";
 import CloseIcon from "@/app/components/icons/CloseIcon";
 import TrashIcon from "@/app/components/icons/TrashIcon";
+import { getLanguage, languages } from "@/app/api/data/languages";
 import styles from "./style.module.css";
 
 function UsersPageContent() {
@@ -17,6 +18,7 @@ function UsersPageContent() {
   const [total, setTotal] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
   const [filter, setFilter] = useState("all");
+  const [language, setLanguage] = useState("all");
   const [search, setSearch] = useState("");
   const [showAddModal, setShowAddModal] = useState(false);
   const [newEmail, setNewEmail] = useState("");
@@ -73,7 +75,7 @@ function UsersPageContent() {
     fetchUsers({ signal: controller.signal, reset: true });
 
     return () => controller.abort({ message: "Component Unmounted!" });
-  }, [filter, search]);
+  }, [filter, language, search]);
 
   const fetchUsers = async ({ signal, reset = false } = {}) => {
     setIsLoading(true);
@@ -81,6 +83,7 @@ function UsersPageContent() {
       const currentSkip = reset ? 0 : skipRef.current;
       const params = new URLSearchParams({
         filter,
+        language,
         search,
         skip: currentSkip.toString(),
       });
@@ -278,6 +281,21 @@ function UsersPageContent() {
               <option value="unverified">بانتظار التوثيق</option>
             </select>
           </div>
+          <div className={styles.filterBox}>
+            <select
+              className={styles.filterSelect}
+              aria-label="لغة الرسائل"
+              value={language}
+              onChange={(e) => setLanguage(e.target.value)}
+            >
+              <option value="all">كل اللغات</option>
+              {languages.map(({ code, name }) => (
+                <option key={code} value={code}>
+                  {name}
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
         <button
           className={styles.addBtn}
@@ -302,6 +320,7 @@ function UsersPageContent() {
           <thead>
             <tr>
               <th>البريد الإلكتروني</th>
+              <th>اللغة</th>
               <th>الحالة</th>
               <th>الإجراءات</th>
             </tr>
@@ -319,6 +338,7 @@ function UsersPageContent() {
                     <span className={styles.emailText}>{u.email}</span>
                   </div>
                 </td>
+                <td>{getLanguage(u.language).name}</td>
                 <td>
                   <span
                     className={`${styles.statusBadge} ${u.isValid ? styles.statusVerified : styles.statusUnverified}`}

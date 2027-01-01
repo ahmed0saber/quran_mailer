@@ -1,3 +1,7 @@
+import { getLanguage, languages } from "../data/languages"
+import { getVerseKey } from "../utils/content/daily-selection"
+import { getMessageContent, getTodayMessage } from "../utils/content/get-daily-content"
+import { markDailyMessageAsSent } from "../utils/database/daily-messages"
 import { getSubscribers } from "../utils/database/subscribers"
 import { logToConsole, logToDatabase } from "../utils/loggers"
 import { sendDailyEmail } from "../utils/email/send"
@@ -17,13 +21,34 @@ export async function GET(request) {
     const subscribers = await getSubscribers()
     const getSubscribersTimeTaken = getTimeTaken()
 
-    await sendDailyEmail({ subscribers })
+    const message = await getTodayMessage()
+    const groups = languages
+        .map(language => ({ language, subscribers: subscribers.filter(s => getLanguage(s.language) === language) }))
+        .filter(group => group.subscribers.length > 0)
+
+    // One email per language. If one fails, the others are still sent.
+    const results = await Promise.allSettled(groups.map(async (group) => {
+        const content = await getMessageContent({ message, translation: group.language.translation })
+        return sendDailyEmail({ ...group, ...content })
+    }))
+    const failedLanguages = groups.filter((_, index) => results[index].status === "rejected").map(({ language }) => language.code)
+    const isSent = failedLanguages.length < groups.length
+    results.filter(({ status }) => status === "rejected").forEach(({ reason }) => console.error("Daily email error:", reason))
+
+    if (isSent) {
+        await markDailyMessageAsSent(message._id)
+    }
 
     const totalTimeTaken = getTimeTaken()
     const sendEmailsTimeTaken = totalTimeTaken - getSubscribersTimeTaken
 
     const detailsToBeLogged = {
-        message: "All users have been notified successfully",
+        level: failedLanguages.length > 0 ? "error" : "INFO",
+        message: failedLanguages.length > 0
+            ? `Failed to notify the users of these languages: ${failedLanguages.join(", ")}`
+            : "All users have been notified successfully",
+        verse: getVerseKey(message.verse),
+        hadeethId: message.hadeethId,
         getSubscribersTimeTaken: `${getSubscribersTimeTaken}ms`,
         sendEmailsTimeTaken: `${sendEmailsTimeTaken}ms`,
         totalTimeTaken: `${totalTimeTaken}ms`,
@@ -33,5 +58,5 @@ export async function GET(request) {
     await logToDatabase(detailsToBeLogged)
     logToConsole(detailsToBeLogged)
 
-    return new Response('', { status: 200 })
+    return Response.json({ failedLanguages }, { status: isSent || groups.length === 0 ? 200 : 500 })
 }
