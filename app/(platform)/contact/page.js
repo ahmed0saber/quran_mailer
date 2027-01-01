@@ -43,6 +43,7 @@ export default function Contact() {
                     <input
                         type="text"
                         className='form-input'
+                        placeholder="أدخل اسمك"
                         {...register("username", { required: true })}
                     />
                 </label>
@@ -51,6 +52,7 @@ export default function Contact() {
                     <input
                         type="email"
                         className='form-input'
+                        placeholder="example@email.com"
                         {...register("email", { required: true })}
                     />
                 </label>
@@ -58,6 +60,7 @@ export default function Contact() {
                     <span>ما الذى ترغب فى اخبارنا به؟</span>
                     <textarea
                         className='form-input form-textarea'
+                        placeholder="اكتب رسالتك هنا..."
                         {...register("message", { required: true })}
                     ></textarea>
                 </label>

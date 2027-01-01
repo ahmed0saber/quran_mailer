@@ -41,6 +41,7 @@ export default function SubscribeForm({ className = "" }) {
                     autoComplete="email"
                     className="form-input"
                     required
+                    placeholder="example@email.com"
                     {...register("email", { required: true })}
                 />
             </label>

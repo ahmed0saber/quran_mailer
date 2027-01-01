@@ -86,6 +86,7 @@ export default function QuranSection() {
                     type='search'
                     name='search'
                     className='form-input'
+                    placeholder='مثال: الكهف'
                     onChange={(e) => setSearchQuery(e.target.value)}
                 />
             </label>

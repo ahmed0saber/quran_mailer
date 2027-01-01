@@ -21,7 +21,7 @@ export default async function Hadith({ searchParams }) {
                 <form className={styles.search} action="/hadith" role="search">
                     <label className="field">
                         <span>ابحث فى الأحاديث</span>
-                        <input type="search" name="q" maxLength={120} defaultValue={query} className="form-input" />
+                        <input type="search" name="q" maxLength={120} defaultValue={query} placeholder="مثال: الصلاة" className="form-input" />
                     </label>
                     <button className="btn">بحث</button>
                 </form>

@@ -54,6 +54,7 @@ export default function page() {
                         type='text'
                         autoComplete='username'
                         className='form-input'
+                        placeholder='أدخل اسم المستخدم'
                         {...register("username", { required: true })}
                     />
                 </label>
@@ -63,6 +64,7 @@ export default function page() {
                         type='password'
                         autoComplete='current-password'
                         className='form-input'
+                        placeholder='أدخل كلمة المرور'
                         {...register("password", { required: true })}
                     />
                 </label>

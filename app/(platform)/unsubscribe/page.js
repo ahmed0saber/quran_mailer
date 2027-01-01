@@ -44,6 +44,7 @@ export default function Unsubscribe() {
                     <input
                         type="email"
                         className="form-input"
+                        placeholder="example@email.com"
                         {...register("email", { required: true })}
                     />
                 </label>
