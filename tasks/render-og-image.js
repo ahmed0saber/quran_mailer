@@ -11,17 +11,20 @@ const HEIGHT = 630
 const source = path.join(__dirname, "og-image", "index.html")
 const output = path.join(__dirname, "..", "app", "opengraph-image.jpg")
 
+const windowsFolders = [process.env.PROGRAMFILES, process.env["PROGRAMFILES(X86)"], process.env.LOCALAPPDATA].filter(Boolean)
+const linuxNames = ["google-chrome", "google-chrome-stable", "chromium", "chromium-browser", "microsoft-edge", "microsoft-edge-stable"]
 const browsers = [
     process.env.CHROME_PATH,
-    "C:/Program Files/Google/Chrome/Application/chrome.exe",
-    "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+    ...windowsFolders.map(folder => path.join(folder, "Google/Chrome/Application/chrome.exe")),
+    ...windowsFolders.map(folder => path.join(folder, "Microsoft/Edge/Application/msedge.exe")),
     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
-    "/usr/bin/google-chrome",
-    "/usr/bin/chromium",
+    "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
+    "/Applications/Chromium.app/Contents/MacOS/Chromium",
+    ...linuxNames.flatMap(name => [`/usr/bin/${name}`, `/snap/bin/${name}`]),
 ]
 const browser = browsers.find(file => file && fs.existsSync(file))
 if (!browser) {
-    throw new Error("Chrome was not found. Set CHROME_PATH to its location.")
+    throw new Error("Chrome or Edge was not found. Set CHROME_PATH to its location.")
 }
 
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), "og-image-"))

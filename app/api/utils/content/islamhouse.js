@@ -24,11 +24,11 @@ const isIslamHouseFile = (url) => {
     }
 }
 
-const fetchLibraryPage = async ({ type, page }) => {
+const fetchLibraryPage = async ({ type, page, signal }) => {
     try {
         const response = await fetch(`${ISLAMHOUSE_API}/${type}/ar/ar/${page}/${ITEMS_PER_PAGE}/json`, {
             next: { revalidate: ONE_DAY },
-            signal: AbortSignal.timeout(8000),
+            signal,
         })
         // A page after the last one is answered with HTML, which fails here as well
         const { data, links } = await response.json()
@@ -56,18 +56,20 @@ const fetchLibraryPage = async ({ type, page }) => {
 // Returns null when IslamHouse is unavailable, so the page can say so
 const getLibraryItems = async ({ type, page }) => {
     const requestedPage = parsePage(page)
-    const library = await fetchLibraryPage({ type, page: requestedPage })
+    // One time limit for all the requests below, so visitors never wait longer than this
+    const signal = AbortSignal.timeout(8000)
+    const library = await fetchLibraryPage({ type, page: requestedPage, signal })
     if (library || requestedPage === 1) {
         return library
     }
 
     // A page after the last one fails like an outage, so the first page tells them apart
-    const firstPage = await fetchLibraryPage({ type, page: 1 })
+    const firstPage = await fetchLibraryPage({ type, page: 1, signal })
     if (!firstPage || requestedPage <= firstPage.pagesCount) {
         return null
     }
 
-    return firstPage.pagesCount > 1 ? fetchLibraryPage({ type, page: firstPage.pagesCount }) : firstPage
+    return firstPage.pagesCount > 1 ? fetchLibraryPage({ type, page: firstPage.pagesCount, signal }) : firstPage
 }
 
 export { libraryTypes, getLibraryType, getLibraryItems }

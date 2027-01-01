@@ -102,9 +102,11 @@ describe("partner content - helpers", () => {
         for (let surah = 1; surah <= 114; surah++) {
             readJson(`quranenc/${key}/${surah}.json`).forEach(({ ayah, text }) => {
                 const shown = removeAyahNumber(text, ayah)
+                const removed = text.slice(0, text.length - shown.length)
+                expect(removed + shown).toBe(text)
                 expect(shown.length).toBeGreaterThan(0)
-                expect(text.endsWith(shown)).toBe(true)
-                expect(shown === text).toBe(key !== "arabic_yaseer")
+                // Exactly the number, a hyphen and spaces. Nothing is removed from the other sources.
+                expect(removed.replace(/\s/g, "")).toBe(key === "arabic_yaseer" ? `${ayah}-` : "")
             })
         }
     })
