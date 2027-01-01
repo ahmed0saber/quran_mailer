@@ -90,22 +90,19 @@
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) auto;
     align-items: baseline;
     gap: 4px 32px;
-    padding-block: clamp(20px, 2.6vw, 34px);
-    transition: color .3s;
+    padding: clamp(20px, 2.6vw, 34px) clamp(14px, 2vw, 24px);
+    transition: color .2s;
 }
 
+/* A plain color, because the vellum texture is too slow to draw while it is animated */
 .sectionLink::before {
     content: "";
     position: absolute;
-    inset: 0 -100vw;
+    inset: 0;
     background-color: var(--indigo-900);
-    background-image: var(--vellum);
     transform: scaleY(0);
-    transition: transform .45s var(--ease);
-}
-
-.sectionIndex {
-    overflow-x: clip;
+    transition: transform .25s var(--ease);
+    will-change: transform;
 }
 
 .sectionLink:hover,
@@ -131,11 +128,12 @@
     width: 30px;
     height: 30px;
     align-self: center;
-    transition: transform .45s var(--ease);
+    transition: transform .25s var(--ease);
 }
 
+/* Moves less than the padding of the link, to stay inside it */
 .sectionLink:hover svg {
-    transform: translateX(-10px);
+    transform: translateX(-8px);
 }
 
 @media (max-width: 700px) {
