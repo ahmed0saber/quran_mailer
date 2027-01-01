@@ -32,12 +32,14 @@ const renderShareLinks = ({ text, url }) => {
     return platforms.map(({ name, href }) => renderLink(href, name)).join("&nbsp;&nbsp;·&nbsp;&nbsp;")
 }
 
-const renderVerse = ({ title, arabic }) => `
+// Gmail and Outlook ignore our fonts, so the hint leads to the verse on the website
+const renderVerse = ({ title, arabic, hint, url }) => `
     <tr><td align="center" bgcolor="${COLORS.indigo}" style="background-color:${COLORS.indigo};padding:0 14px 14px;">
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid ${COLORS.gold};"><tr>
             <td align="center" style="padding:30px 22px 34px;">
                 <p style="${TEXT_FONT}margin:0 0 14px;font-size:15px;line-height:1.8;color:${COLORS.silver};">${escapeHtml(title)}</p>
                 <p lang="ar" dir="rtl" style="${SCRIPTURE_FONT}margin:0;font-size:31px;line-height:2.05;color:${COLORS.gold};">${escapeHtml(arabic)}</p>
+                <p style="${SMALL_STYLE}margin-top:18px;color:${COLORS.silver};">${renderLink(url, hint, COLORS.silver)}</p>
             </td>
         </tr></table>
     </td></tr>`
@@ -76,7 +78,7 @@ const buildDailyEmail = ({ language, verse, hadeeth, baseUrl }) => {
         title: wording.subject,
         preview: arabic,
         baseUrl,
-        opening: renderVerse({ title, arabic }),
+        opening: renderVerse({ title, arabic, hint: wording.fontHint, url: verseUrl }),
         rows: [
             renderSheet(`
                 <h2 style="${TITLE_STYLE}">${escapeHtml(wording.explanation)}</h2>

@@ -77,6 +77,7 @@ describe("daily message - email", () => {
             expect(html).toContain(escapeHtml(text))
             expect(html).toContain(escapeHtml(footnotes || ""))
         })
+        expect(html).toContain(`>${escapeHtml(getLanguage(code).email.fontHint)}</a>`)
         expect(html).toContain(escapeHtml(source.title))
         expect(html).toContain(source.version)
         expect(html).toContain(source.publisher || "QuranEnc.com")

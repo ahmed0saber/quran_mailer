@@ -15,6 +15,9 @@ const COLORS = {
     rule: "#d5dae8",
 }
 
+// The same fonts as on the website, loaded from Google Fonts because devices rarely have them.
+// Apple Mail and Thunderbird load them. Gmail and Outlook ignore web fonts and use the fallbacks below.
+const FONTS_URL = "https://fonts.googleapis.com/css2?family=Amiri&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap"
 const TEXT_FONT = "font-family:'IBM Plex Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif;"
 const SCRIPTURE_FONT = "font-family:Amiri,'Traditional Arabic','Scheherazade New','Geeza Pro','Times New Roman',serif;"
 
@@ -48,6 +51,9 @@ const renderEmail = ({ lang = "ar", direction = "rtl", title, preview = "", open
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light only">
 <title>${escapeHtml(title)}</title>
+<!--[if !mso]><!-->
+<link rel="stylesheet" href="${escapeHtml(FONTS_URL)}">
+<!--<![endif]-->
 </head>
 <body style="margin:0;padding:0;background-color:${COLORS.paper};">
 <div style="display:none;max-height:0;overflow:hidden;">${escapeHtml(preview)}</div>
