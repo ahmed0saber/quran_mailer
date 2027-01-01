@@ -4,6 +4,7 @@ import { getQuranSource, getSurahContent, getSurahNumber } from "@/app/api/utils
 import Recitation from "@/app/components/content/Recitation"
 import SourceCredit from "@/app/components/content/SourceCredit"
 import styles from "@/app/components/content/style.module.css"
+import PageHeader from "@/app/components/layout/PageHeader"
 
 // Pages are created on the first visit, then cached.
 // One page is created during the build, so the build fails if the texts are missing.
@@ -40,23 +41,29 @@ export default async function TafsirAyah({ params }) {
 
     return (
         <main>
+            <PageHeader title={`الآية ${ayah.number} من ${surah.name}`} isScripture />
             <section className={`container ${styles.page}`}>
-                <h1 className="heading-primary">الآية {ayah.number} من {surah.name}</h1>
-                <p className={styles.arabic}>{ayah.arabic}</p>
+                <p className={styles.folio}>{ayah.arabic}</p>
                 <Recitation surah={surah.number} ayah={ayah.number} />
-                <h2>{source.title}</h2>
-                <p className={styles.text}>{ayah.text}</p>
-                {ayah.footnotes && <p className={styles.footnotes}>{ayah.footnotes}</p>}
-                <SourceCredit source={source} reportRef={`${surahPath}/${ayah.number}`} />
+                <div className={styles.article}>
+                    <div className={styles.articleBody}>
+                        <h2>{source.title}</h2>
+                        <div>
+                            <p className={styles.text}>{ayah.text}</p>
+                            {ayah.footnotes && <p className={styles.footnotes}>{ayah.footnotes}</p>}
+                        </div>
+                        <SourceCredit source={source} reportRef={`${surahPath}/${ayah.number}`} />
+                    </div>
+                    <aside className={styles.articleSide}>
+                        <p className={styles.text}>لتصلك آية من القرآن يوميًا عبر بريدك الالكترونى</p>
+                        <p><Link className="btn" href="/subscribe">اشترك الان</Link></p>
+                    </aside>
+                </div>
                 <nav className={styles.pagination} aria-label="التنقل بين الآيات">
-                    {ayah.number > 1 && <Link className={styles.chip} href={`${surahPath}/${ayah.number - 1}`}>الآية السابقة</Link>}
-                    <Link className={styles.chip} href={surahPath}>السورة كاملة</Link>
-                    {ayah.number < surah.ayahs.length && <Link className={styles.chip} href={`${surahPath}/${ayah.number + 1}`}>الآية التالية</Link>}
+                    {ayah.number > 1 && <Link className={styles.step} href={`${surahPath}/${ayah.number - 1}`}>الآية السابقة</Link>}
+                    <Link className={styles.step} href={`${surahPath}#ayah-${ayah.number}`}>السورة كاملة</Link>
+                    {ayah.number < surah.ayahs.length && <Link className={styles.step} href={`${surahPath}/${ayah.number + 1}`}>الآية التالية</Link>}
                 </nav>
-                <p className={styles.text}>
-                    لتصلك آية من القرآن يوميًا عبر بريدك الالكترونى{" "}
-                    <Link className={styles.link} href="/subscribe">اشترك الان</Link>
-                </p>
             </section>
         </main>
     )

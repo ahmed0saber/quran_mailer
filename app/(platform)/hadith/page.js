@@ -4,6 +4,7 @@ import HadeethList from "@/app/components/content/HadeethList"
 import Pagination from "@/app/components/content/Pagination"
 import SourceCredit from "@/app/components/content/SourceCredit"
 import styles from "@/app/components/content/style.module.css"
+import PageHeader from "@/app/components/layout/PageHeader"
 
 export const metadata = {
     title: "الأحاديث النبوية | ذكرنى بالقرآن",
@@ -16,20 +17,16 @@ export default async function Hadith({ searchParams }) {
 
     return (
         <main>
-            <section className={`container ${styles.page}`}>
-                <h1 className="heading-primary">الأحاديث النبوية</h1>
+            <PageHeader title="الأحاديث النبوية" lead="أحاديث مع درجتها وشرحها وفوائدها.">
                 <form className={styles.search} action="/hadith" role="search">
-                    <input
-                        type="search"
-                        name="q"
-                        maxLength={120}
-                        defaultValue={query}
-                        aria-label="ابحث فى الأحاديث"
-                        placeholder="ابحث فى الأحاديث"
-                        className="form-input"
-                    />
-                    <button className="btn-dark">بحث</button>
+                    <label className="field">
+                        <span>ابحث فى الأحاديث</span>
+                        <input type="search" name="q" maxLength={120} defaultValue={query} className="form-input" />
+                    </label>
+                    <button className="btn">بحث</button>
                 </form>
+            </PageHeader>
+            <section className={`container ${styles.page}`}>
                 <SourceCredit source={hadeethSource} />
                 {results ? (
                     <>

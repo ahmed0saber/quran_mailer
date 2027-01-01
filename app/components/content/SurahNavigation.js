@@ -9,8 +9,8 @@ export default function SurahNavigation({ basePath, surah }) {
 
     return (
         <nav className={styles.pagination} aria-label="التنقل بين السور">
-            {previous && <Link className={styles.chip} href={`${basePath}/${previous.number}`}>{previous.name}</Link>}
-            {next && <Link className={styles.chip} href={`${basePath}/${next.number}`}>{next.name}</Link>}
+            {previous && <Link className={styles.step} href={`${basePath}/${previous.number}`}>{previous.name}</Link>}
+            {next && <Link className={styles.step} href={`${basePath}/${next.number}`}>{next.name}</Link>}
         </nav>
     )
 }

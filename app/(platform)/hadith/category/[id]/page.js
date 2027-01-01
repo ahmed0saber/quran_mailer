@@ -6,6 +6,7 @@ import HadeethList from "@/app/components/content/HadeethList"
 import Pagination from "@/app/components/content/Pagination"
 import SourceCredit from "@/app/components/content/SourceCredit"
 import styles from "@/app/components/content/style.module.css"
+import PageHeader from "@/app/components/layout/PageHeader"
 
 export async function generateMetadata({ params }) {
     const category = await getCategory({ id: params.id })
@@ -23,13 +24,14 @@ export default async function HadithCategory({ params, searchParams }) {
 
     return (
         <main>
-            <section className={`container ${styles.page}`}>
-                <h1 className="heading-primary">{title}</h1>
+            <PageHeader title={title}>
                 <p>
-                    <Link className={styles.link} href={parent ? `/hadith/category/${parent.id}` : "/hadith"}>
+                    <Link className="text-link" href={parent ? `/hadith/category/${parent.id}` : "/hadith"}>
                         العودة إلى {parent ? parent.title : "الأحاديث"}
                     </Link>
                 </p>
+            </PageHeader>
+            <section className={`container ${styles.page}`}>
                 {children.length > 0 && <CategoryLinks categories={children} />}
                 <SourceCredit source={hadeethSource} />
                 <HadeethList hadeeths={items} />

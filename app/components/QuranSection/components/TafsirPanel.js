@@ -66,7 +66,7 @@ export default function TafsirPanel({ surah, ayah, sourceKey, onSourceChange, on
                         {translations.map(({ key, languageName }) => <option key={key} value={key}>{languageName}</option>)}
                     </optgroup>
                 </select>
-                <button type="button" className="tafsir-panel-close" aria-label="إغلاق" onClick={onClose}>×</button>
+                <button type="button" className="tafsir-panel-close" aria-label="إغلاق التفسير" onClick={onClose}>إغلاق</button>
             </div>
             <Recitation surah={surah} ayah={ayah} />
             {!loaded && <p role="status">جاري التحميل...</p>}
@@ -78,7 +78,7 @@ export default function TafsirPanel({ surah, ayah, sourceKey, onSourceChange, on
                         {selected.footnotes && <p className="tafsir-panel-footnotes">{selected.footnotes}</p>}
                     </div>
                     {audioUrl && <audio key={audioUrl} controls preload="none" src={audioUrl} />}
-                    <p><Link className="tafsir-panel-link" href={pagePath}>افتح فى صفحة مستقلة</Link></p>
+                    <p><Link className="text-link" href={pagePath}>افتح فى صفحة مستقلة</Link></p>
                     <SourceCredit source={source} reportRef={pagePath} />
                 </>
             )}

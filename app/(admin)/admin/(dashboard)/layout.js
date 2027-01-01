@@ -79,10 +79,13 @@ export default function AdminDashboardLayout({ children }) {
 
       {/* Sidebar */}
       <aside
-        className={`${styles.sidebar} ${sidebarOpen ? styles.sidebarOpen : ""}`}
+        className={`on-indigo ${styles.sidebar} ${sidebarOpen ? styles.sidebarOpen : ""}`}
       >
         <div className={styles.sidebarHeader}>
-          <h2 className={styles.sidebarTitle}>لوحة التحكم</h2>
+          <h2 className={styles.sidebarTitle}>
+            <span className="rosette" style={{ fontSize: 13 }} aria-hidden="true" />
+            لوحة التحكم
+          </h2>
           <button
             className={styles.closeSidebar}
             onClick={() => setSidebarOpen(false)}
@@ -125,7 +128,7 @@ export default function AdminDashboardLayout({ children }) {
             onClick={() => setSidebarOpen(true)}
             aria-label="فتح القائمة"
           >
-            <MenuIcon size={22} color="#374151" />
+            <MenuIcon size={24} color="currentColor" />
           </button>
           <h1 className={styles.pageTitle}>
             {navLinks.find((l) => l.href === pathname)?.label || "لوحة التحكم"}

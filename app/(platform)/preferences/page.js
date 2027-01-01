@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation"
 import { useEffect, useState } from "react"
+import FormPage from "@/app/components/layout/FormPage"
 import { useForm } from "react-hook-form"
 import { DEFAULT_LANGUAGE, languages } from "@/app/api/data/languages"
 import { getUrlParam } from "@/utils/url"
@@ -37,38 +38,33 @@ export default function Preferences() {
     }
 
     return (
-        <main>
-            <section className="container">
-                <h1 className='heading-primary'>
-                    لغة الرسائل
-                </h1>
-                {isSaved && <p className='text-primary' role="status">تم حفظ اللغة الجديدة، وستصلك بها الرسالة القادمة.</p>}
-                <p className='text-primary'>
-                    أدخل بريدك الإلكتروني واختر اللغة، وسنرسل لك رابطًا لتأكيد التغيير.
-                </p>
-                <form className="form" onSubmit={
-                    isSubmitting ? (e) => e.preventDefault() : handleSubmit(requestPreferences)
-                }>
-                    <div className="input-container">
-                        <input
-                            type="email"
-                            placeholder="أدخل البريد الإلكتروني"
-                            aria-label="البريد الإلكتروني"
-                            className="form-input"
-                            {...register("email", { required: true })}
-                        />
-                    </div>
-                    <div className="input-container">
-                        <select className="form-input" aria-label="لغة الرسائل" {...register("language")}>
-                            {languages.map(({ code, name }) => <option key={code} value={code}>{name}</option>)}
-                        </select>
-                    </div>
-                    {errors.root && <p role="alert" style={{ color: '#dc2626' }}>{errors.root.message}</p>}
-                    <button className={isSubmitting ? "btn-dark is-loading" : "btn-dark"}>
-                        إرسال رابط التأكيد
-                    </button>
-                </form>
-            </section>
-        </main>
+        <FormPage
+            title="لغة الرسائل"
+            lead="أدخل بريدك الإلكتروني واختر اللغة، وسنرسل لك رابطًا لتأكيد التغيير."
+        >
+            {isSaved && <p role="status"><strong>تم حفظ اللغة الجديدة، وستصلك بها الرسالة القادمة.</strong></p>}
+            <form className="form" onSubmit={
+                isSubmitting ? (e) => e.preventDefault() : handleSubmit(requestPreferences)
+            }>
+                <label className="field">
+                    <span>البريد الإلكتروني</span>
+                    <input
+                        type="email"
+                        className="form-input"
+                        {...register("email", { required: true })}
+                    />
+                </label>
+                <label className="field">
+                    <span>لغة الرسائل</span>
+                    <select className="form-input" {...register("language")}>
+                        {languages.map(({ code, name }) => <option key={code} value={code}>{name}</option>)}
+                    </select>
+                </label>
+                {errors.root && <p role="alert" className="form-error">{errors.root.message}</p>}
+                <button className={isSubmitting ? "btn is-loading" : "btn"}>
+                    إرسال رابط التأكيد
+                </button>
+            </form>
+        </FormPage>
     )
 }

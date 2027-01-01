@@ -1,6 +1,7 @@
 'use client'
 
 import { useRouter } from "next/navigation"
+import FormPage from "@/app/components/layout/FormPage"
 import { useForm } from "react-hook-form"
 
 export default function Unsubscribe() {
@@ -31,35 +32,30 @@ export default function Unsubscribe() {
     }
 
     return (
-        <main>
-            <section className="container">
-                <h1 className='heading-primary'>
-                    إلغاء الاشتراك
-                </h1>
-                <p className='text-primary'>
-                    أدخل بريدك الإلكتروني أدناه لتلقي رابط إلغاء الاشتراك في الخدمة.
-                </p>
-                <form className="form" onSubmit={
-                    isSubmitting ? (e) => e.preventDefault() : handleSubmit(requestUnsubscribe)
-                }>
-                    <div className="input-container js-input-container">
-                        <input
-                            type="email"
-                            placeholder="أدخل البريد الإلكتروني"
-                            className="form-input"
-                            {...register("email", { required: true })}
-                        />
-                    </div>
-                    {errors.root && (
-                        <p style={{ color: '#dc2626', fontSize: '0.9rem', marginTop: '-10px', marginBottom: '10px' }}>
-                            {errors.root.message}
-                        </p>
-                    )}
-                    <button className={isSubmitting ? "btn-dark is-loading" : "btn-dark"}>
-                        طلب إلغاء الاشتراك
-                    </button>
-                </form>
-            </section>
-        </main>
+        <FormPage
+            title="إلغاء الاشتراك"
+            lead="أدخل بريدك الإلكتروني لتلقي رابط إلغاء الاشتراك في الخدمة."
+        >
+            <form className="form" onSubmit={
+                isSubmitting ? (e) => e.preventDefault() : handleSubmit(requestUnsubscribe)
+            }>
+                <label className="field">
+                    <span>البريد الإلكتروني</span>
+                    <input
+                        type="email"
+                        className="form-input"
+                        {...register("email", { required: true })}
+                    />
+                </label>
+                {errors.root && (
+                    <p role="alert" className="form-error">
+                        {errors.root.message}
+                    </p>
+                )}
+                <button className={isSubmitting ? "btn is-loading" : "btn"}>
+                    طلب إلغاء الاشتراك
+                </button>
+            </form>
+        </FormPage>
     )
 }

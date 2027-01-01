@@ -7,6 +7,7 @@ import { getSentMessages, getSentMessagesCount } from "@/app/api/utils/database/
 import Pagination from "@/app/components/content/Pagination"
 import SourceCredit from "@/app/components/content/SourceCredit"
 import styles from "@/app/components/content/style.module.css"
+import PageHeader from "@/app/components/layout/PageHeader"
 
 export const dynamic = "force-dynamic"
 
@@ -30,12 +31,11 @@ export default async function Archive({ searchParams }) {
 
     return (
         <main>
+            <PageHeader title="الرسائل السابقة" lead="الآيات والأحاديث التي أُرسلت فى الرسالة اليومية." />
             <section className={`container ${styles.page}`}>
-                <h1 className="heading-primary">الرسائل السابقة</h1>
                 {messages.length > 0 ? (
                     <>
-                        <p className={styles.text}>الآيات والأحاديث التي أُرسلت فى الرسالة اليومية.</p>
-                        <ul className={styles.list}>
+                        <ul className={styles.entries}>
                             {messages.map(message => <DailyMessage key={message.date} {...message} />)}
                         </ul>
                         <SourceCredit source={messages[0].verse.source} reportRef="/archive" />
@@ -47,7 +47,7 @@ export default async function Archive({ searchParams }) {
                 )}
                 <p className={styles.text}>
                     لتصلك الرسالة يوميًا عبر بريدك الالكترونى{" "}
-                    <Link className={styles.link} href="/subscribe">اشترك الان</Link>
+                    <Link className="text-link" href="/subscribe">اشترك الان</Link>
                 </p>
             </section>
         </main>
@@ -56,20 +56,22 @@ export default async function Archive({ searchParams }) {
 
 function DailyMessage({ date, verse, hadeeth }) {
     return (
-        <li className={styles.card}>
+        <li>
             <h2><time dateTime={date}>{formatDay(date)}</time></h2>
-            {verse.ayahs.map(({ number, arabic }) => <p key={number} className={styles.arabic}>{arabic}</p>)}
-            <p>
-                <Link className={styles.link} href={verse.path} prefetch={false}>
-                    الآية {formatAyahs(verse)} من {verse.surahName} مع تفسيرها
-                </Link>
-            </p>
-            {hadeeth && (
+            <div className={styles.entryBody}>
+                <p className={styles.arabic}>{verse.ayahs.map(({ arabic }) => arabic).join(" · ")}</p>
                 <p>
-                    حديث اليوم:{" "}
-                    <Link className={styles.link} href={hadeeth.path} prefetch={false}>{hadeeth.title}</Link>
+                    <Link className="text-link" href={verse.path} prefetch={false}>
+                        الآية {formatAyahs(verse)} من {verse.surahName} مع تفسيرها
+                    </Link>
                 </p>
-            )}
+                {hadeeth && (
+                    <p>
+                        حديث اليوم:{" "}
+                        <Link className="text-link" href={hadeeth.path} prefetch={false}>{hadeeth.title}</Link>
+                    </p>
+                )}
+            </div>
         </li>
     )
 }

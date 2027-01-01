@@ -28,7 +28,7 @@ export default function Ayah({ ayah, isSelected, onHighlight }) {
                 onKeyDown={handleKeyDown}
                 className={isHighlighted ? "ayah-text highlighted" : "ayah-text"}
             >{ayah.text.replace("\n", "")}</span>
-            <span className="ayah-number">{ayah.numberInSurah}</span>
+            <span className="rosette">{ayah.numberInSurah}</span>
         </>
     )
 }

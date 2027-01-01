@@ -3,6 +3,7 @@ import { getQuranSource, getQuranSources } from "@/app/api/utils/content/quranen
 import SourceCredit from "@/app/components/content/SourceCredit"
 import SurahGrid from "@/app/components/content/SurahGrid"
 import styles from "@/app/components/content/style.module.css"
+import PageHeader from "@/app/components/layout/PageHeader"
 
 export const generateStaticParams = () => getQuranSources("translation").map(({ slug }) => ({ source: slug }))
 
@@ -17,8 +18,8 @@ export default function TranslationSurahs({ params }) {
 
     return (
         <main>
+            <PageHeader title={`ترجمة المعاني: ${source.languageName}`} lead="اختر سورة لقراءتها مع ترجمة معانيها." />
             <section className={`container ${styles.page}`}>
-                <h1 className="heading-primary">ترجمة المعاني: {source.languageName}</h1>
                 <SourceCredit source={source} />
                 <SurahGrid basePath={`/translations/${source.slug}`} />
             </section>

@@ -2,6 +2,7 @@ import Link from "next/link"
 import contentSources from "@/app/api/data/content-sources.json"
 import partners from "@/app/api/data/partners"
 import styles from "@/app/components/content/style.module.css"
+import PageHeader from "@/app/components/layout/PageHeader"
 
 export const metadata = {
     title: "شركاؤنا | ذكرنى بالقرآن",
@@ -13,35 +14,35 @@ export default function Partners() {
 
     return (
         <main>
+            <PageHeader title="شركاؤنا" lead="جزى الله خيرًا كل من أتاح هذا المحتوى ليصل إليكم مجانًا." />
             <section className={`container ${styles.page}`}>
-                <h1 className="heading-primary">شركاؤنا</h1>
-                <p className="text-primary">جزى الله خيرًا كل من أتاح هذا المحتوى ليصل إليكم مجانًا.</p>
-
                 {partners.map(partner => (
-                    <article key={partner.name} className={styles.list}>
-                        <h2>
-                            <a className={styles.link} href={partner.url} target="_blank" rel="noopener"><bdi>{partner.name}</bdi></a>
+                    <article key={partner.name} className={styles.articleBody}>
+                        <h2 className={styles.partnerName}>
+                            <a href={partner.url} target="_blank" rel="noopener"><bdi>{partner.name}</bdi></a>
                         </h2>
                         <p className={styles.text}>
-                            <a className={styles.link} href={partner.organizationUrl} target="_blank" rel="noopener">{partner.organization}</a>
+                            <a className="text-link" href={partner.organizationUrl} target="_blank" rel="noopener">{partner.organization}</a>
                             {". "}{partner.description}
                         </p>
-                        <ul className={styles.grid}>
+                        <ul className={styles.entries}>
                             {partner.projects.map(project => (
-                                <li key={project.name} className={styles.card}>
+                                <li key={project.name}>
                                     <h3>
-                                        <a className={styles.link} href={project.url} target="_blank" rel="noopener"><bdi>{project.name}</bdi></a>
+                                        <a href={project.url} target="_blank" rel="noopener"><bdi>{project.name}</bdi></a>
                                     </h3>
-                                    <p>{project.description}</p>
-                                    <p>
-                                        نستخدمه فى:{" "}
-                                        {project.usedIn.map(({ title, href }, index) => (
-                                            <span key={href}>
-                                                {index > 0 && "، "}
-                                                <Link className={styles.link} href={href}>{title}</Link>
-                                            </span>
-                                        ))}
-                                    </p>
+                                    <div className={styles.entryBody}>
+                                        <p className={styles.text}>{project.description}</p>
+                                        <p>
+                                            نستخدمه فى:{" "}
+                                            {project.usedIn.map(({ title, href }, index) => (
+                                                <span key={href}>
+                                                    {index > 0 && "، "}
+                                                    <Link className="text-link" href={href}>{title}</Link>
+                                                </span>
+                                            ))}
+                                        </p>
+                                    </div>
                                 </li>
                             ))}
                         </ul>
@@ -49,14 +50,14 @@ export default function Partners() {
                 ))}
 
                 {publishers.length > 0 && (
-                    <div className={styles.list}>
+                    <div className={styles.articleBody}>
                         <h2>ناشرو التفاسير</h2>
-                        <ul className={styles.grid}>
+                        <ul className={styles.entries}>
                             {publishers.map(({ key, title, publisher, version, url }) => (
-                                <li key={key} className={styles.card}>
+                                <li key={key}>
                                     <h3>{publisher}</h3>
                                     <p>
-                                        <a className={styles.link} href={url} target="_blank" rel="noopener">{title}</a>، الإصدار <bdi>{version}</bdi>
+                                        <a className="text-link" href={url} target="_blank" rel="noopener">{title}</a>، الإصدار <bdi>{version}</bdi>
                                     </p>
                                 </li>
                             ))}

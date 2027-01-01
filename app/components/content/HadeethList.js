@@ -3,10 +3,10 @@ import styles from "./style.module.css"
 
 export default function HadeethList({ hadeeths }) {
     return (
-        <ul className={styles.list}>
+        <ul className={styles.titles}>
             {hadeeths.map(({ id, title }) => (
                 <li key={id}>
-                    <Link className={styles.card} href={`/hadith/${id}`} prefetch={false}>{title}</Link>
+                    <Link className={styles.titleLink} href={`/hadith/${id}`} prefetch={false}>{title}</Link>
                 </li>
             ))}
         </ul>

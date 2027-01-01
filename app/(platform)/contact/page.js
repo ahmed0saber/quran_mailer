@@ -2,6 +2,7 @@
 
 import { useRouter } from 'next/navigation'
 import { useEffect } from 'react'
+import FormPage from "@/app/components/layout/FormPage"
 import { useForm } from "react-hook-form"
 import { getUrlParam } from '@/utils/url'
 
@@ -30,45 +31,40 @@ export default function Contact() {
     }
 
     return (
-        <main>
-            <section className="container">
-                <h1 className='heading-primary'>
-                    تواصل معنا
-                </h1>
-                <p className='text-primary'>
-                    يسرنا تواصلكم معنا من خلال النموذج التالي عند الرغبة فى اخبارنا اى شئ يخص هذا الموقع الالكترونى
-                </p>
-                <form className="form" onSubmit={
-                    isSubmitting ? (e) => e.preventDefault() : handleSubmit(sendContactDetails)
-                }>
-                    <div className="input-container">
-                        <input
-                            type="text"
-                            placeholder="ادخل الاسم بالكامل"
-                            className='form-input'
-                            {...register("username", { required: true })}
-                        />
-                    </div>
-                    <div className="input-container">
-                        <input
-                            type="email"
-                            placeholder="ادخل البريد الالكترونى"
-                            className='form-input'
-                            {...register("email", { required: true })}
-                        />
-                    </div>
-                    <div className="input-container">
-                        <textarea
-                            placeholder="ما الذى ترغب فى اخبارنا به؟"
-                            className='form-input form-textarea'
-                            {...register("message", { required: true })}
-                        ></textarea>
-                    </div>
-                    <button className={isSubmitting ? "btn-dark is-loading" : "btn-dark"}>
-                        ارسال
-                    </button>
-                </form>
-            </section>
-        </main>
+        <FormPage
+            title="تواصل معنا"
+            lead="يسرنا أن نقرأ رأيك أو سؤالك أو بلاغك عن خطأ فى أي نص."
+        >
+            <form className="form" onSubmit={
+                isSubmitting ? (e) => e.preventDefault() : handleSubmit(sendContactDetails)
+            }>
+                <label className="field">
+                    <span>الاسم بالكامل</span>
+                    <input
+                        type="text"
+                        className='form-input'
+                        {...register("username", { required: true })}
+                    />
+                </label>
+                <label className="field">
+                    <span>البريد الالكترونى</span>
+                    <input
+                        type="email"
+                        className='form-input'
+                        {...register("email", { required: true })}
+                    />
+                </label>
+                <label className="field">
+                    <span>ما الذى ترغب فى اخبارنا به؟</span>
+                    <textarea
+                        className='form-input form-textarea'
+                        {...register("message", { required: true })}
+                    ></textarea>
+                </label>
+                <button className={isSubmitting ? "btn is-loading" : "btn"}>
+                    ارسال
+                </button>
+            </form>
+        </FormPage>
     )
 }

@@ -1,0 +1,186 @@
+.heroContent {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: clamp(36px, 5vw, 64px);
+    min-height: min(calc(100svh - 84px), 980px);
+    padding-block: clamp(20px, 3vw, 44px) clamp(36px, 4vw, 56px);
+}
+
+/* Gold leaf: light passes over the letters once when the page opens */
+.heroAyah {
+    padding: .12em .14em;
+    margin-inline: -.14em;
+    font-family: var(--font-scripture), serif;
+    font-size: clamp(50px, min(9.6vw, 13.4vh), 146px);
+    line-height: 1.72;
+    text-wrap: balance;
+    color: var(--gold);
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    .heroAyah {
+        color: #0000;
+        background: linear-gradient(105deg, #c4973f 0 30%, #e6ca84 42%, #fbf0cd 50%, #e6ca84 58%, #d2a850 70% 100%) 100% 0 / 320% 100%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        animation: light 2.8s .2s var(--ease) both;
+    }
+
+    .heroAyah::selection {
+        color: var(--indigo-900);
+    }
+}
+
+@keyframes light {
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: 82% 0;
+    }
+}
+
+.heroSource {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    font-family: var(--font-scripture), serif;
+    font-size: 23px;
+    color: var(--silver);
+    transition: color .2s;
+}
+
+.heroSource:hover {
+    color: var(--ivory);
+}
+
+.heroSubscribe {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: end;
+    gap: 32px clamp(32px, 6vw, 96px);
+    padding-top: clamp(24px, 3vw, 36px);
+    border-top: 1px solid var(--rule-dark);
+}
+
+.heroSubscribe h1 {
+    font-size: clamp(28px, 2.9vw, 40px);
+}
+
+.heroSubscribe p {
+    margin-top: 6px;
+    color: var(--silver);
+}
+
+.heroSubscribe .heroForm {
+    flex-direction: row;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 20px 24px;
+}
+
+.heroForm> :nth-child(1) {
+    flex: 3 1 220px;
+    width: auto;
+}
+
+.heroForm> :nth-child(2) {
+    flex: 1 1 110px;
+    width: auto;
+}
+
+.letter {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: center;
+    gap: 48px clamp(32px, 6vw, 96px);
+    padding-block: clamp(72px, 10vw, 150px);
+}
+
+.letterIntro {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    font-size: 19px;
+}
+
+.letterIntro h2,
+.section h2 {
+    font-size: clamp(36px, 5vw, 66px);
+}
+
+.letterSheet {
+    background-color: var(--sheet);
+    border: 1px solid var(--rule);
+}
+
+.letterAyah {
+    padding: clamp(28px, 4vw, 56px);
+    color: var(--gold);
+    background-color: var(--indigo-900);
+    background-image: var(--vellum);
+    font-family: var(--font-scripture), serif;
+    font-size: clamp(25px, 2.7vw, 38px);
+    line-height: 2.1;
+    text-align: center;
+    text-wrap: balance;
+}
+
+.letterAyah::after {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border: 1px solid #d9b45f70;
+}
+
+.letterBody {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: clamp(24px, 3.4vw, 44px);
+}
+
+.letterBody h3 {
+    font-family: var(--font-scripture), serif;
+    font-size: 24px;
+}
+
+.section {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding-bottom: clamp(72px, 10vw, 150px);
+}
+
+@media (max-width: 600px) {
+    .heroAyah {
+        font-size: 17vw;
+    }
+}
+
+@media (max-width: 900px) {
+
+    .heroSubscribe,
+    .letter {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Printing an open surah prints only the surah */
+@media print {
+
+    :global(body.no-scroll) .hero,
+    :global(body.no-scroll) .letter,
+    :global(body.no-scroll) .section:not(:global(#quran)),
+    :global(body.no-scroll) .section>h2 {
+        display: none;
+    }
+
+    :global(body.no-scroll) .section {
+        display: block;
+        max-width: none;
+        padding: 0;
+    }
+}

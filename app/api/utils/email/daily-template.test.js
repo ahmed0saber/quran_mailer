@@ -80,7 +80,7 @@ describe("daily message - email", () => {
         expect(html).toContain(escapeHtml(source.title))
         expect(html).toContain(source.version)
         expect(html).toContain(source.publisher || "QuranEnc.com")
-        expect(html).toContain(`<a href="${baseUrl}/partners">IslamHouse.com</a>`)
+        expect(html).toMatch(/<a href="https:\/\/example\.com\/partners"[^>]*>IslamHouse\.com<\/a>/)
         expect(html).not.toMatch(/\b(undefined|null)\b|\[object/)
 
         if (code === "ar") {

@@ -14,7 +14,7 @@ export default function Recitation({ surah, ayah }) {
             <audio key={audioUrl} className={styles.audio} controls preload="none" src={audioUrl} />
             <p className={styles.muted}>
                 تلاوة: <bdi>{recitation.reciter}</bdi>،{" "}
-                <a className={styles.link} href={recitation.url} target="_blank" rel="noopener">الناشر: {recitation.publisher}</a>
+                <a className="text-link" href={recitation.url} target="_blank" rel="noopener">الناشر: {recitation.publisher}</a>
             </p>
         </div>
     )

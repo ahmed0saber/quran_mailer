@@ -4,6 +4,7 @@ import { getQuranSource, getQuranSources, getSurahContent, getSurahNumber } from
 import SourceCredit from "@/app/components/content/SourceCredit"
 import SurahNavigation from "@/app/components/content/SurahNavigation"
 import styles from "@/app/components/content/style.module.css"
+import PageHeader from "@/app/components/layout/PageHeader"
 
 // Pages are created on the first visit, then cached.
 // One page is created during the build, so the build fails if the texts are missing.
@@ -31,33 +32,39 @@ export default async function TafsirSurah({ params }) {
 
     return (
         <main>
-            <section className={`container ${styles.page}`}>
-                <h1 className="heading-primary">{surah.name}</h1>
-                <nav className={styles.chips} aria-label="اختر التفسير">
+            <PageHeader title={surah.name} isScripture>
+                <nav className={styles.tabs} aria-label="اختر التفسير">
                     {getQuranSources("tafsir").map(({ slug, title }) => (
                         <Link
                             key={slug}
-                            className={`${styles.chip} ${slug === source.slug ? styles.chipActive : ""}`}
+                            className={styles.tab}
                             aria-current={slug === source.slug ? "page" : undefined}
                             href={`/tafsir/${slug}/${surah.number}`}
                         >
                             {title}
                         </Link>
                     ))}
-                    <Link className={styles.chip} href="/tafsir">كل السور</Link>
+                    <Link className={styles.tab} href="/tafsir">كل السور</Link>
                 </nav>
+            </PageHeader>
+            <section className={`container ${styles.page}`}>
                 <SourceCredit source={source} reportRef={`${basePath}/${surah.number}`} />
-                <div>
+                <div className={styles.ayahs}>
                     {surah.ayahs.map(({ number, arabic, text, footnotes }) => (
-                        <article key={number} className={styles.ayahBlock}>
+                        <article key={number} id={`ayah-${number}`} className={styles.ayahRow}>
+                            <Link
+                                className="rosette"
+                                href={`${basePath}/${surah.number}/${number}`}
+                                aria-label={`صفحة الآية ${number}`}
+                                prefetch={false}
+                            >
+                                {number}
+                            </Link>
                             <p className={styles.arabic}>{arabic}</p>
-                            <p className={styles.text}>{text}</p>
-                            {footnotes && <p className={styles.footnotes}>{footnotes}</p>}
-                            <p>
-                                <Link className={styles.link} href={`${basePath}/${surah.number}/${number}`} prefetch={false}>
-                                    الآية {number}
-                                </Link>
-                            </p>
+                            <div>
+                                <p className={styles.text}>{text}</p>
+                                {footnotes && <p className={styles.footnotes}>{footnotes}</p>}
+                            </div>
                         </article>
                     ))}
                 </div>

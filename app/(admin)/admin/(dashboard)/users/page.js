@@ -261,7 +261,7 @@ function UsersPageContent() {
         <div className={styles.toolbarRight}>
           <div className={styles.searchBox}>
             <span className={styles.searchIcon}>
-              <SearchIcon size={18} color="#9ca3af" />
+              <SearchIcon size={18} color="#6b7693" />
             </span>
             <input
               type="text"
@@ -423,7 +423,7 @@ function UsersPageContent() {
         {!isLoading && users.length === 0 && (
           <div className={styles.emptyTable}>
             <span className={styles.emptyIcon}>
-              <InboxIcon size={48} color="#9ca3af" />
+              <InboxIcon size={48} color="#6b7693" />
             </span>
             <p>لا يوجد مستخدمين</p>
           </div>

@@ -1,5 +1,6 @@
 'use client'
 
+import FormPage from '@/app/components/layout/FormPage'
 import { getSession, setSession } from '@/utils/session-storage'
 import { useRouter } from 'next/navigation'
 import { useEffect } from 'react'
@@ -43,38 +44,32 @@ export default function page() {
     }
 
     return (
-        <main>
-            <section className="container">
-                <h1 className='heading-primary'>
-                    قم بتسجيل الدخول للاستمرار
-                </h1>
-                <p className='text-primary'>
-                    يمكنك استخدام اسم المستخدم و كلمة المرور الخاصة بك لتتمكن من الدخول الى لوحة التحكم
-                </p>
-                <form className="form" onSubmit={
-                    isSubmitting ? (e) => e.preventDefault() : handleSubmit(loginAsAdmin)
-                }>
-                    <div className="input-container">
-                        <input
-                            type='text'
-                            placeholder='اسم المستخدم'
-                            className='form-input'
-                            {...register("username", { required: true })}
-                        />
-                    </div>
-                    <div className="input-container">
-                        <input
-                            type='password'
-                            placeholder='كلمة المرور'
-                            className='form-input'
-                            {...register("password", { required: true })}
-                        />
-                    </div>
-                    <button className={isSubmitting ? "btn-dark is-loading" : "btn-dark"}>
-                        تسجيل الدخول
-                    </button>
-                </form>
-            </section>
-        </main>
+        <FormPage title="لوحة التحكم" lead="سجّل الدخول باسم المستخدم وكلمة المرور الخاصة بك.">
+            <form className="form" onSubmit={
+                isSubmitting ? (e) => e.preventDefault() : handleSubmit(loginAsAdmin)
+            }>
+                <label className="field">
+                    <span>اسم المستخدم</span>
+                    <input
+                        type='text'
+                        autoComplete='username'
+                        className='form-input'
+                        {...register("username", { required: true })}
+                    />
+                </label>
+                <label className="field">
+                    <span>كلمة المرور</span>
+                    <input
+                        type='password'
+                        autoComplete='current-password'
+                        className='form-input'
+                        {...register("password", { required: true })}
+                    />
+                </label>
+                <button className={isSubmitting ? "btn is-loading" : "btn"}>
+                    تسجيل الدخول
+                </button>
+            </form>
+        </FormPage>
     )
 }

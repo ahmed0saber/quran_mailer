@@ -171,7 +171,7 @@ function TargetedMessageContent() {
 
         <div className={styles.toolbar}>
           <div className={styles.searchBox}>
-            <SearchIcon color="#9ca3af" size={20} />
+            <SearchIcon color="#6b7693" size={20} />
             <input
               type="text"
               placeholder="ابحث بالبريد الإلكتروني..."
@@ -227,7 +227,7 @@ function TargetedMessageContent() {
               ))}
               {users.length === 0 && !isLoading && (
                 <tr>
-                  <td colSpan="3" style={{ textAlign: "center", color: "#6b7280" }}>
+                  <td colSpan="3" style={{ textAlign: "center", color: "#535f7e" }}>
                     لا يوجد مستخدمين
                   </td>
                 </tr>
