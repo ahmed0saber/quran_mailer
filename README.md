@@ -11,9 +11,17 @@ The project is deployed on [Vercel](https://vercel.com/) and uses [Vercel Cron J
 ## Features
 
 - Daily email subscription service
-- Random selection of Quranic verses
+- Daily verse, without repeats until the whole list is used
+- Daily email in Arabic with the tafsir and a hadith, or with an English, French or Urdu translation of the verse
+- Archive of past daily messages
 - Simple and user-friendly interface
-- Ability to read Quran through website
+- Ability to read Quran through website, with the tafsir or translation of any ayah
+- Quran tafsir, translations of the meanings, and explained hadiths
+- Library of Islamic books, articles, audio, videos and sermons
+
+## Partners
+
+The tafsir, translations, hadiths and library are provided through our partner [IslamHouse.com](https://islamhouse.com) and its projects [QuranEnc.com](https://quranenc.com) and [HadeethEnc.com](https://hadeethenc.com). This content is not covered by this project's MIT license: keep it exactly as published, and keep its credit next to it. See the [partners page](https://quran-mailer.vercel.app/partners).
 
 ## Installation
 
@@ -52,6 +60,7 @@ Create a `.env.local` file in the root directory and set the required variables 
 - `SUBSCRIBERS_MODEL`: Set this to the desired subscribers collection name, such as `subscribers`.
 - `DATABASE_NAME`: Set this to the database name, such as `QuranMailer`.
 - `LOGGING_MODEL`: Set this to the desired logs collection name, such as `logs`.
+- `DAILY_MESSAGES_MODEL`: Optional. The collection that records each daily message, `daily_messages` by default.
 
 - `CRON_SECRET`: Specify any secret key for the cron job (Vercel uses it for authorization), e.g., `123456789`.
 
@@ -78,6 +87,14 @@ npm run test
 npm run get:surahs
 ```
 
+9. Update the partner content when needed (the hadith import and the check need Node.js 22.13 or newer):
+
+```
+npm run check:content
+npm run import:quranenc
+npm run import:hadeethenc
+```
+
 ## Usage
 
 To subscribe to the daily email service and receive Quranic verses, simply submit your email address on subscription page.
@@ -96,7 +113,7 @@ Contributions are welcome! If you would like to contribute to Quran Mailer, plea
 
 If you don't have any idea about what to contribute with, here are some ideas:
 
-- **Adding Quranic Verses**: Contribute by adding new Quranic verses to the [verses.js](app/api/data/verses.js) file. Ensure verses are not duplicated.
+- **Adding Quranic Verses**: Contribute by adding references of new Quranic verses, such as `{ surah: 2, from: 255, to: 255 }`, to the [daily-verses.js](app/api/data/daily-verses.js) file. Choose short verses that are clear on their own. The text and tafsir are added automatically. Ensure verses are not duplicated.
 - **Feature Requests**: Suggest new features on the `issues` page.
 - **Bug Reports**: Report errors or bugs on the `issues` page.
 - **Issue Resolution**: Address validated issues from the `issues` page.

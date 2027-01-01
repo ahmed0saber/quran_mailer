@@ -1,49 +1,21 @@
-'use client'
+import Link from "next/link"
+import FormPage from "@/app/components/layout/FormPage"
+import SubscribeForm from "@/app/components/forms/SubscribeForm"
 
-import { useRouter } from "next/navigation"
-import { useForm } from "react-hook-form"
+export const metadata = { title: "اشترك الآن | ذكرني بالقرآن" }
 
 export default function Subscribe() {
-    const { register, handleSubmit, formState: { isSubmitting } } = useForm()
-    const router = useRouter()
-
-    async function subscribeByEmail(data) {
-        await fetch("/api/subscribe", {
-            method: "POST",
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify(data)
-        })
-
-        router.push('/success?message=يرجي فحص البريد الالكتروني خاصتك للتحقق من صلاحيته و اتمام عملية الاشتراك فى هذه الخدمة')
-    }
-
     return (
-        <main>
-            <section className="container">
-                <h1 className='heading-primary'>
-                    اشترك الان
-                </h1>
-                <p className='text-primary'>
-                    بمجرد الاشتراك فى خدمتنا المجانية سوف تتلقى رسالة تحمل آية من القرآن يوميا عبر بريدك الالكترونى
-                </p>
-                <form className="form" onSubmit={
-                    isSubmitting ? (e) => e.preventDefault() : handleSubmit(subscribeByEmail)
-                }>
-                    <div className="input-container js-input-container">
-                        <input
-                            type="email"
-                            placeholder="ادخل البريد الالكترونى"
-                            className="form-input"
-                            {...register("email", { required: true })}
-                        />
-                    </div>
-                    <button className={isSubmitting ? "btn-dark is-loading" : "btn-dark"}>
-                        اشتراك
-                    </button>
-                </form>
-            </section>
-        </main>
+        <FormPage
+            title="اشترك الآن"
+            lead="ستتلقى رسالة كل يوم عبر بريدك الإلكتروني، تحمل آية من القرآن مع تفسيرها وحديثًا نبويًا، أو الآية مع ترجمة معانيها إذا اخترت لغة أخرى."
+            note="الخدمة مجانية، ويمكنك إلغاء الاشتراك من أي رسالة تصلك."
+        >
+            <SubscribeForm />
+            <p>
+                مشترك بالفعل؟{" "}
+                <Link className="text-link" href="/preferences">غيّر لغة رسائلك</Link>
+            </p>
+        </FormPage>
     )
 }

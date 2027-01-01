@@ -1,6 +1,5 @@
 import { getSubscriberByEmail } from "../utils/database/subscribers"
-import { generateHmacToken } from "../utils/helpers"
-import { sendEmail } from "../utils/email/utils"
+import { sendUnsubscribeEmail } from "../utils/email/send"
 
 export const dynamic = 'force-dynamic'
 
@@ -25,33 +24,7 @@ export async function POST(req) {
             )
         }
 
-        const baseUrl = process.env.APP_URL || 'https://quran-mailer.vercel.app'
-        const token = generateHmacToken(email)
-        const unsubscribeLink = `${baseUrl}/api/unsubscribe?email=${encodeURIComponent(email)}&token=${token}`
-
-        const html = `
-            <div dir="rtl" style="font-family:system-ui; background-color:#F7F7F7; padding:20px;">
-                <h2 style="color:#323232;">طلب إلغاء الاشتراك</h2>
-                <p style="font-size:16px; color:#333;">
-                    لقد تلقينا طلباً لإلغاء اشتراكك في خدمة رسائل القرآن اليومية.
-                </p>
-                <p style="font-size:16px; color:#333;">
-                    إذا كنت متأكداً من رغبتك في إلغاء الاشتراك وعدم تلقي أي رسائل أخرى منا، يرجى الضغط على الرابط أدناه:
-                </p>
-                <a href="${unsubscribeLink}" style="display:inline-block; margin:20px 0; padding:10px 20px; background-color:#dc2626; color:#fff; text-decoration:none; border-radius:5px;">
-                    تأكيد إلغاء الاشتراك
-                </a>
-                <p style="font-size:14px; color:#666;">
-                    إذا لم تقم بطلب إلغاء الاشتراك، يمكنك تجاهل هذه الرسالة بأمان وستستمر في تلقي رسائلنا.
-                </p>
-            </div>
-        `
-
-        await sendEmail({
-            to: email,
-            subject: "تأكيد إلغاء الاشتراك - خدمة رسائل القرآن",
-            html
-        })
+        await sendUnsubscribeEmail({ email })
 
         return new Response(
             JSON.stringify({ message: "تم إرسال رابط إلغاء الاشتراك إلى بريدك الإلكتروني" }),

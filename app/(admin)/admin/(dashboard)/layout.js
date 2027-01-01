@@ -18,7 +18,7 @@ import styles from "./style.module.css";
 
 const navLinks = [
   { href: "/admin/home", label: "الرئيسية", Icon: HomeIcon },
-  { href: "/admin/users", label: "المستخدمين", Icon: UsersIcon },
+  { href: "/admin/users", label: "المستخدمون", Icon: UsersIcon },
   { href: "/admin/logs", label: "السجلات", Icon: LogsIcon },
   { href: "/admin/broadcast", label: "الإشعارات", Icon: MailIcon },
   { href: "/admin/daily", label: "الرسائل اليومية", Icon: SendIcon },
@@ -79,10 +79,13 @@ export default function AdminDashboardLayout({ children }) {
 
       {/* Sidebar */}
       <aside
-        className={`${styles.sidebar} ${sidebarOpen ? styles.sidebarOpen : ""}`}
+        className={`on-indigo ${styles.sidebar} ${sidebarOpen ? styles.sidebarOpen : ""}`}
       >
         <div className={styles.sidebarHeader}>
-          <h2 className={styles.sidebarTitle}>لوحة التحكم</h2>
+          <h2 className={styles.sidebarTitle}>
+            <span className="rosette" style={{ fontSize: 13 }} aria-hidden="true" />
+            لوحة التحكم
+          </h2>
           <button
             className={styles.closeSidebar}
             onClick={() => setSidebarOpen(false)}
@@ -125,7 +128,7 @@ export default function AdminDashboardLayout({ children }) {
             onClick={() => setSidebarOpen(true)}
             aria-label="فتح القائمة"
           >
-            <MenuIcon size={22} color="#374151" />
+            <MenuIcon size={24} color="currentColor" />
           </button>
           <h1 className={styles.pageTitle}>
             {navLinks.find((l) => l.href === pathname)?.label || "لوحة التحكم"}

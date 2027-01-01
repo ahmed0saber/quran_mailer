@@ -7,7 +7,11 @@
     "build": "next build",
     "start": "next start",
     "test": "jest",
-    "get:surahs": "node tasks/get-surah-ayahs.js"
+    "get:surahs": "node tasks/get-surah-ayahs.js",
+    "import:quranenc": "node tasks/import-quranenc.js",
+    "import:hadeethenc": "node tasks/import-hadeethenc.js",
+    "check:content": "node tasks/check-content-updates.js",
+    "render:og": "node tasks/render-og-image.js"
   },
   "dependencies": {
     "mongodb": "^6.3.0",

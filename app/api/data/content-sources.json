@@ -1,0 +1,90 @@
+{
+    "quranenc": [
+        {
+            "key": "arabic_moyassar",
+            "slug": "moyassar",
+            "type": "tafsir",
+            "title": "التفسير الميسر",
+            "publisher": "مجمع الملك فهد لطباعة المصحف الشريف",
+            "creditTo": "publisher",
+            "language": "ar",
+            "languageName": "العربية",
+            "direction": "rtl",
+            "version": "1.0.1",
+            "url": "https://quranenc.com/ar/browse/arabic_moyassar",
+            "importedAt": "2027-01-01"
+        },
+        {
+            "key": "arabic_yaseer",
+            "slug": "yaseer",
+            "type": "tafsir",
+            "title": "اليسير في التفسير",
+            "publisher": null,
+            "creditTo": "quranenc",
+            "language": "ar",
+            "languageName": "العربية",
+            "direction": "rtl",
+            "version": "1.0.22",
+            "url": "https://quranenc.com/ar/browse/arabic_yaseer",
+            "importedAt": "2027-01-01"
+        },
+        {
+            "key": "english_rwwad",
+            "slug": "english",
+            "type": "translation",
+            "title": "English Translation - Rowwad Translation Center",
+            "publisher": null,
+            "creditTo": "quranenc",
+            "language": "en",
+            "languageName": "الإنجليزية",
+            "direction": "ltr",
+            "audioEnabled": false,
+            "audioPath": "https://d.quranenc.com/data/audio/english_rwwad/",
+            "version": "1.0.22",
+            "url": "https://quranenc.com/ar/browse/english_rwwad",
+            "importedAt": "2027-01-01"
+        },
+        {
+            "key": "french_rashid",
+            "slug": "french",
+            "type": "translation",
+            "title": "French Translation - Rachid Maach",
+            "publisher": null,
+            "creditTo": "quranenc",
+            "language": "fr",
+            "languageName": "الفرنسية",
+            "direction": "ltr",
+            "audioEnabled": false,
+            "audioPath": "https://d.quranenc.com/data/audio/french_rashid/",
+            "version": "1.0.6",
+            "url": "https://quranenc.com/ar/browse/french_rashid",
+            "importedAt": "2027-01-01"
+        },
+        {
+            "key": "urdu_junagarhi",
+            "slug": "urdu",
+            "type": "translation",
+            "title": "Urdu Translation - Muhammad Junagarhi",
+            "publisher": null,
+            "creditTo": "quranenc",
+            "language": "ur",
+            "languageName": "الأردية",
+            "direction": "rtl",
+            "version": "1.1.3",
+            "url": "https://quranenc.com/ar/browse/urdu_junagarhi",
+            "importedAt": "2027-01-01"
+        }
+    ],
+    "hadeethenc": {
+        "key": "hadeethenc_ar",
+        "type": "hadith",
+        "title": "موسوعة الأحاديث النبوية",
+        "creditTo": "hadeethenc",
+        "language": "ar",
+        "direction": "rtl",
+        "url": "https://hadeethenc.com/ar/home",
+        "count": 3582,
+        "hash": "995006ae9d0b0533d7809429e7ebf80c1dec9f9f37621a02cf0c96aec666105f",
+        "importedAt": "2027-01-01"
+    }
+}

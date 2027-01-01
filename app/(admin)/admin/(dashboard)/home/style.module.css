@@ -11,7 +11,7 @@
     align-items: center;
     gap: 16px;
     padding: 48px 24px;
-    color: #6b7280;
+    color: var(--muted);
     font-size: 1.05rem;
 }
 
@@ -19,87 +19,47 @@
 .statsGrid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 16px;
+    background-color: var(--sheet);
+    border: 1px solid var(--rule);
 }
 
 .statCard {
     display: flex;
-    align-items: center;
-    gap: 16px;
-    padding: 22px 20px;
-    border-radius: 14px;
-    background: #fff;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06), 0 4px 16px rgba(0, 0, 0, 0.04);
-    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s ease;
-    border: 1px solid transparent;
+    flex-direction: row-reverse;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 26px 24px 22px;
+    border-inline-start: 1px solid var(--rule);
 }
 
-.statCard:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-}
-
-.statTotal {
-    border-right: 4px solid #6366f1;
-}
-
-.statVerified {
-    border-right: 4px solid #10b981;
-}
-
-.statUnverified {
-    border-right: 4px solid #f59e0b;
-}
-
-.statLogs {
-    border-right: 4px solid #3b82f6;
+.statCard:first-child {
+    border-inline-start: none;
 }
 
 .statIcon {
     flex-shrink: 0;
-    width: 52px;
-    height: 52px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 12px;
-    background: #f8f9fc;
-}
-
-.statTotal .statIcon {
-    background: linear-gradient(135deg, #eef2ff, #e0e7ff);
-}
-
-.statVerified .statIcon {
-    background: linear-gradient(135deg, #ecfdf5, #d1fae5);
-}
-
-.statUnverified .statIcon {
-    background: linear-gradient(135deg, #fffbeb, #fef3c7);
-}
-
-.statLogs .statIcon {
-    background: linear-gradient(135deg, #eff6ff, #dbeafe);
+    line-height: 0;
+    opacity: 0.75;
 }
 
 .statInfo {
     display: flex;
-    flex-direction: column;
-    gap: 2px;
+    flex-direction: column-reverse;
+    gap: 8px;
 }
 
 .statValue {
-    font-size: 1.75rem;
-    font-weight: 800;
-    color: #1f2937;
-    letter-spacing: -0.03em;
+    font-family: var(--font-display), sans-serif;
+    font-size: 3.4rem;
+    font-weight: 500;
     line-height: 1;
+    font-variant-numeric: tabular-nums;
 }
 
 .statLabel {
-    font-size: 0.82rem;
-    color: #6b7280;
-    font-weight: 500;
+    font-size: 1rem;
+    color: var(--muted);
 }
 
 /* ===== Sections Grid ===== */
@@ -114,9 +74,9 @@
 }
 
 .section {
-    background: #fff;
-    border-radius: 14px;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06), 0 4px 16px rgba(0, 0, 0, 0.04);
+    background: var(--sheet);
+    border-radius: 2px;
+    border: 1px solid var(--rule);
     overflow: hidden;
 }
 
@@ -125,29 +85,30 @@
     align-items: center;
     justify-content: space-between;
     padding: 18px 22px 14px;
-    border-bottom: 1px solid #f3f4f6;
+    border-bottom: 1px solid #eceff7;
 }
 
 .sectionTitle {
     font-size: 1.05rem;
-    font-weight: 700;
-    color: #1f2937;
+    font-family: var(--font-display), sans-serif;
+    font-weight: 500;
+    color: var(--ink);
 }
 
 .viewAllBtn {
     background: none;
-    color: #6366f1;
+    color: var(--indigo-600);
     font-size: 0.85rem;
     font-weight: 600;
     cursor: pointer;
     padding: 4px 10px;
-    border-radius: 6px;
+    border-radius: 2px;
     transition: all 0.2s ease;
 }
 
 .viewAllBtn:hover {
-    background: #eef2ff;
-    color: #4f46e5;
+    background: #e7ebf6;
+    color: var(--indigo-900);
 }
 
 .sectionBody {
@@ -158,7 +119,7 @@
 }
 
 .emptyText {
-    color: #9ca3af;
+    color: #6b7693;
     font-size: 0.9rem;
     text-align: center;
     padding: 20px 0;
@@ -167,14 +128,14 @@
 /* ===== Log Items ===== */
 .logItem {
     padding: 12px 14px;
-    border-radius: 10px;
-    background: #f9fafb;
-    border: 1px solid #f3f4f6;
+    border-radius: 2px;
+    background: #f5f7fb;
+    border: 1px solid #eceff7;
     transition: background 0.2s ease;
 }
 
 .logItem:hover {
-    background: #f3f4f6;
+    background: #eceff7;
 }
 
 .logTop {
@@ -186,32 +147,30 @@
 
 .logLevel {
     padding: 2px 10px;
-    border-radius: 20px;
+    border-radius: 2px;
     font-size: 0.72rem;
     font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
 }
 
 .logLevelInfo {
-    background: #dbeafe;
-    color: #1d4ed8;
+    background: #dbe1f1;
+    color: var(--indigo-600);
 }
 
 .logLevelError {
-    background: #fee2e2;
-    color: #dc2626;
+    background: #f4dcda;
+    color: var(--danger);
 }
 
 .logService {
     font-size: 0.8rem;
-    color: #6b7280;
+    color: var(--muted);
     font-weight: 500;
 }
 
 .logMessage {
     font-size: 0.88rem;
-    color: #374151;
+    color: var(--ink);
     line-height: 1.5;
     direction: ltr;
     text-align: left;
@@ -219,7 +178,7 @@
 
 .logDate {
     font-size: 0.75rem;
-    color: #9ca3af;
+    color: #6b7693;
     margin-top: 4px;
     display: block;
     direction: ltr;
@@ -232,21 +191,21 @@
     align-items: center;
     gap: 12px;
     padding: 10px 14px;
-    border-radius: 10px;
-    background: #f9fafb;
-    border: 1px solid #f3f4f6;
+    border-radius: 2px;
+    background: #f5f7fb;
+    border: 1px solid #eceff7;
     transition: background 0.2s ease;
 }
 
 .userItem:hover {
-    background: #f3f4f6;
+    background: #eceff7;
 }
 
 .userAvatar {
     width: 38px;
     height: 38px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    background: var(--indigo-600);
     color: #fff;
     display: flex;
     align-items: center;
@@ -257,13 +216,13 @@
 }
 
 .userAvatarUnverified {
-    background: linear-gradient(135deg, #f59e0b, #d97706);
+    background: var(--gold-deep);
 }
 
 .userEmail {
     flex: 1;
     font-size: 0.9rem;
-    color: #374151;
+    color: var(--ink);
     direction: ltr;
     text-align: left;
     overflow: hidden;
@@ -273,20 +232,20 @@
 
 .badge {
     padding: 3px 12px;
-    border-radius: 20px;
+    border-radius: 2px;
     font-size: 0.75rem;
     font-weight: 600;
     flex-shrink: 0;
 }
 
 .badgeVerified {
-    background: #d1fae5;
-    color: #065f46;
+    background: #d8eae1;
+    color: #1d5a41;
 }
 
 .badgeUnverified {
-    background: #fef3c7;
-    color: #92400e;
+    background: #f5e8c4;
+    color: #6b4f08;
 }
 
 /* ===== Responsive ===== */
@@ -309,7 +268,13 @@
         padding: 16px;
     }
 
+    .statCard,
+    .statCard:first-child {
+        border-inline-start: none;
+        border-top: 1px solid var(--rule);
+    }
+
     .statValue {
-        font-size: 1.4rem;
+        font-size: 2.4rem;
     }
 }

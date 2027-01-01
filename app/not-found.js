@@ -1,16 +1,16 @@
 import Link from "next/link";
 
+export const metadata = { title: "الصفحة غير موجودة | ذكرني بالقرآن" };
+
 export default function NotFound() {
   return (
-    <main>
-        <section className="container">
-            <h1 className="heading-primary">
-                عذرا لم نتمكن من العثور على هذه الصفحة
-            </h1>
-            <Link href="/" className="btn-dark mt-8">
-                العودة إلى الصفحة الرئيسية
-            </Link>
-        </section>
+    <main className="on-indigo message-page">
+      <span className="rosette" aria-hidden="true">404</span>
+      <h1>هذه الصفحة غير موجودة</h1>
+      <p>قد يكون الرابط قديمًا أو به خطأ في الكتابة.</p>
+      <Link href="/" className="btn">
+        العودة إلى الصفحة الرئيسية
+      </Link>
     </main>
   );
 }

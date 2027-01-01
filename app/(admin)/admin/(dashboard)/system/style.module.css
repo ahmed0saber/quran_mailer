@@ -7,14 +7,14 @@
 }
 
 .card {
-    background: #fff;
+    background: var(--sheet);
     padding: 32px;
-    border-radius: 14px;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06), 0 4px 16px rgba(0, 0, 0, 0.04);
+    border-radius: 2px;
+    border: 1px solid var(--rule);
     display: flex;
     flex-direction: column;
     gap: 20px;
-    border-top: 4px solid #ef4444; /* Red top border for warning */
+    border-top: 4px solid #b8333a; /* Red top border for warning */
 }
 
 .cardHeader {
@@ -28,8 +28,8 @@
     width: 48px;
     height: 48px;
     border-radius: 50%;
-    background: #fef2f2;
-    color: #ef4444;
+    background: #faeceb;
+    color: #b8333a;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -37,12 +37,13 @@
 
 .cardTitle {
     font-size: 1.2rem;
-    color: #1f2937;
-    font-weight: 700;
+    color: var(--ink);
+    font-family: var(--font-display), sans-serif;
+    font-weight: 500;
 }
 
 .description {
-    color: #6b7280;
+    color: var(--muted);
     font-size: 0.95rem;
     line-height: 1.5;
 }
@@ -66,10 +67,10 @@
     justify-content: center;
     gap: 8px;
     padding: 14px 16px;
-    background: #fff;
-    color: #ef4444;
-    border: 1px solid #f87171;
-    border-radius: 10px;
+    background: var(--sheet);
+    color: #b8333a;
+    border: 1px solid #c25850;
+    border-radius: 2px;
     font-size: 0.95rem;
     font-weight: 600;
     cursor: pointer;
@@ -77,20 +78,18 @@
 }
 
 .dangerBtn:hover {
-    background: #fef2f2;
-    border-color: #ef4444;
+    background: #faeceb;
+    border-color: #b8333a;
 }
 
 .dangerBtnSolid {
-    background: #ef4444;
+    background: #b8333a;
     color: #fff;
     border: none;
-    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
 }
 
 .dangerBtnSolid:hover {
-    background: #dc2626;
-    box-shadow: 0 6px 16px rgba(239, 68, 68, 0.4);
+    background: var(--danger);
     border-color: transparent;
 }
 
@@ -101,20 +100,20 @@
 
 .statusMsg {
     padding: 12px 16px;
-    border-radius: 10px;
+    border-radius: 2px;
     font-size: 0.9rem;
     font-weight: 500;
     margin-top: 16px;
 }
 
 .statusSuccess {
-    background-color: #ecfdf5;
-    color: #065f46;
-    border: 1px solid #a7f3d0;
+    background-color: #e6f1ec;
+    color: #1d5a41;
+    border: 1px solid #a9cdbb;
 }
 
 .statusError {
-    background-color: #fef2f2;
-    color: #991b1b;
-    border: 1px solid #fecaca;
+    background-color: #faeceb;
+    color: #8a1f27;
+    border: 1px solid #e3b5b1;
 }

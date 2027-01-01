@@ -1,6 +1,6 @@
 # Quran Mailer
 
-> Quran Mailer (خدمة إرسال آيات قرآنية عبر البريد الإلكتروني) is a free, open-source service that emails subscribers a randomly selected Quranic verse every day. The website is in Arabic and also lets visitors read the full Quran online.
+> Quran Mailer (خدمة إرسال آيات قرآنية عبر البريد الإلكتروني) is a free, open-source service that emails subscribers a Quranic verse with its tafsir and a hadith every day, or the verse with an English, French or Urdu translation. The website is in Arabic and also lets visitors read the full Quran online.
 
 Subscribing only requires an email address. After subscribing, the user receives a verification email and must confirm it before daily verses start arriving. Each daily email includes a link to unsubscribe. There are no accounts, fees, or ads.
 
@@ -9,7 +9,14 @@ The project is built with Next.js, uses MongoDB Atlas for subscriber storage, No
 ## Pages
 
 - [Home](https://quran-mailer.vercel.app/): Overview of the service and an in-page Quran reader listing all surahs and their ayahs
+- [Tafsir](https://quran-mailer.vercel.app/tafsir): Quran surahs with the tafsir of each ayah
+- [Hadith](https://quran-mailer.vercel.app/hadith): Explained hadiths in Arabic, by category, with search
+- [Translations](https://quran-mailer.vercel.app/translations): Translations of the meanings of the Quran
+- [Library](https://quran-mailer.vercel.app/library): Islamic books, articles, audio, videos and sermons from IslamHouse.com
+- [Partners](https://quran-mailer.vercel.app/partners): Who provides the tafsir, translations, hadiths and library
 - [Subscribe](https://quran-mailer.vercel.app/subscribe): Enter an email address to subscribe to the daily verse
+- [Archive](https://quran-mailer.vercel.app/archive): Verses and hadiths of past daily emails
+- [Preferences](https://quran-mailer.vercel.app/preferences): Change the language of the daily email
 - [Unsubscribe](https://quran-mailer.vercel.app/unsubscribe): Request an unsubscribe link by email
 - [Contact](https://quran-mailer.vercel.app/contact): Send a message to the maintainers
 
@@ -17,6 +24,7 @@ The project is built with Next.js, uses MongoDB Atlas for subscriber storage, No
 
 - [List of surahs](https://quran-mailer.vercel.app/api/surahs): JSON array of all 114 surahs
 - [Ayahs of a surah](https://quran-mailer.vercel.app/api/surah-ayahs/1): JSON ayahs for the surah whose id is given in the path (1–114)
+- [Tafsir or translation of a surah](https://quran-mailer.vercel.app/api/quran-content/arabic_moyassar/1): JSON texts by source key and surah id. Keep the credit of the source, shown on the matching page, with the text
 
 ## Source code
 

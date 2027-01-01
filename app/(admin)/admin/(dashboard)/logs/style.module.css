@@ -1,13 +1,13 @@
 .subtitle {
-    color: #6b7280;
+    color: var(--muted);
     font-size: 0.92rem;
     margin-bottom: 16px;
 }
 
 .tableWrapper {
-    background: #fff;
-    border-radius: 14px;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06), 0 4px 16px rgba(0, 0, 0, 0.04);
+    background: var(--sheet);
+    border-radius: 2px;
+    border: 1px solid var(--rule);
     overflow-x: auto;
     direction: rtl;
     margin-top: 12px;
@@ -20,24 +20,23 @@
 }
 
 .logsTable thead {
-    background: #f9fafb;
-    border-bottom: 1px solid #e5e7eb;
+    background: #f5f7fb;
+    border-bottom: 1px solid var(--rule);
 }
 
 .logsTable th {
     padding: 14px 20px;
     font-size: 0.82rem;
     font-weight: 700;
-    color: #6b7280;
+    color: var(--muted);
     text-align: right;
-    letter-spacing: 0.03em;
 }
 
 .logsTable td {
     padding: 14px 20px;
-    border-bottom: 1px solid #f3f4f6;
+    border-bottom: 1px solid #eceff7;
     font-size: 0.9rem;
-    color: #374151;
+    color: var(--ink);
 }
 
 .logsTable tbody tr {
@@ -45,7 +44,7 @@
 }
 
 .logsTable tbody tr:hover {
-    background: #f9fafb;
+    background: #f5f7fb;
 }
 
 .logsTable tbody tr:last-child td {
@@ -63,20 +62,20 @@
     align-items: center;
     gap: 4px;
     padding: 4px 14px;
-    border-radius: 20px;
+    border-radius: 2px;
     font-size: 0.78rem;
     font-weight: 600;
     white-space: nowrap;
 }
 
 .statusInfo {
-    background: #d1fae5;
-    color: #065f46;
+    background: #d8eae1;
+    color: #1d5a41;
 }
 
 .statusError {
-    background: #fef2f2;
-    color: #991b1b;
+    background: #faeceb;
+    color: #8a1f27;
 }
 
 /* ===== Load More ===== */
@@ -89,10 +88,10 @@
 
 .loadMoreBtn {
     padding: 10px 32px;
-    background: #fff;
-    color: #6366f1;
-    border: 1px solid #e0e7ff;
-    border-radius: 10px;
+    background: var(--sheet);
+    color: var(--indigo-600);
+    border: 1px solid #dbe1f1;
+    border-radius: 2px;
     font-size: 0.9rem;
     font-weight: 600;
     cursor: pointer;
@@ -100,6 +99,6 @@
 }
 
 .loadMoreBtn:hover {
-    background: #eef2ff;
-    border-color: #c7d2fe;
+    background: #e7ebf6;
+    border-color: var(--silver);
 }

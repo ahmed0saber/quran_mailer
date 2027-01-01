@@ -67,7 +67,7 @@ export default function LogsPage() {
   return (
     <div>
       <p className={styles.subtitle}>
-        هنا يمكنك متابعة التقريرات الخاصة بالدوال التى تعمل على الخادم
+        هنا يمكنك متابعة التقارير الخاصة بالدوال التي تعمل على الخادم
       </p>
       <div className={styles.tableWrapper}>
         <table className={styles.logsTable}>

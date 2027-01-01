@@ -67,7 +67,7 @@ export default function AdminHomePage() {
     return (
       <div className={styles.emptyState}>
         <p>تعذر تحميل البيانات</p>
-        <button className="btn-dark" onClick={() => fetchDashboard()}>
+        <button className="btn" onClick={() => fetchDashboard()}>
           إعادة المحاولة
         </button>
       </div>
@@ -78,36 +78,36 @@ export default function AdminHomePage() {
     <div className={styles.dashboard}>
       {/* Statistics Cards */}
       <div className={styles.statsGrid}>
-        <div className={`${styles.statCard} ${styles.statTotal}`}>
+        <div className={styles.statCard}>
           <div className={styles.statIcon}>
-            <UsersIcon size={24} color="#6366f1" />
+            <UsersIcon size={24} color="#80600f" />
           </div>
           <div className={styles.statInfo}>
             <span className={styles.statValue}>{data.totalUsers}</span>
             <span className={styles.statLabel}>إجمالي المستخدمين</span>
           </div>
         </div>
-        <div className={`${styles.statCard} ${styles.statVerified}`}>
+        <div className={styles.statCard}>
           <div className={styles.statIcon}>
-            <CheckCircleIcon size={24} color="#10b981" />
+            <CheckCircleIcon size={24} color="#80600f" />
           </div>
           <div className={styles.statInfo}>
             <span className={styles.statValue}>{data.verifiedUsers}</span>
-            <span className={styles.statLabel}>مستخدمين مُوثقين</span>
+            <span className={styles.statLabel}>مستخدمون مُوثقون</span>
           </div>
         </div>
-        <div className={`${styles.statCard} ${styles.statUnverified}`}>
+        <div className={styles.statCard}>
           <div className={styles.statIcon}>
-            <ClockIcon size={24} color="#f59e0b" />
+            <ClockIcon size={24} color="#80600f" />
           </div>
           <div className={styles.statInfo}>
             <span className={styles.statValue}>{data.unverifiedUsers}</span>
             <span className={styles.statLabel}>بانتظار التوثيق</span>
           </div>
         </div>
-        <div className={`${styles.statCard} ${styles.statLogs}`}>
+        <div className={styles.statCard}>
           <div className={styles.statIcon}>
-            <FileTextIcon size={24} color="#3b82f6" />
+            <FileTextIcon size={24} color="#80600f" />
           </div>
           <div className={styles.statInfo}>
             <span className={styles.statValue}>{data.totalLogs}</span>
@@ -131,7 +131,7 @@ export default function AdminHomePage() {
           </div>
           <div className={styles.sectionBody}>
             {data.lastVerifiedUsers.length === 0 ? (
-              <p className={styles.emptyText}>لا يوجد مستخدمين مُوثقين</p>
+              <p className={styles.emptyText}>لا يوجد مستخدمون مُوثقون</p>
             ) : (
               data.lastVerifiedUsers.map((user, index) => (
                 <div key={index} className={styles.userItem}>
@@ -164,7 +164,7 @@ export default function AdminHomePage() {
           <div className={styles.sectionBody}>
             {data.lastUnverifiedUsers.length === 0 ? (
               <p className={styles.emptyText}>
-                لا يوجد مستخدمين بانتظار التوثيق
+                لا يوجد مستخدمون بانتظار التوثيق
               </p>
             ) : (
               data.lastUnverifiedUsers.map((user, index) => (

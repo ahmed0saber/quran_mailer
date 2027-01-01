@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { getSession, removeSession } from "@/utils/session-storage";
 import SendIcon from "@/app/components/icons/SendIcon";
+import LibraryPicker from "./LibraryPicker";
 import styles from "./style.module.css";
 
 export default function BroadcastPage() {
@@ -13,6 +14,8 @@ export default function BroadcastPage() {
     handleSubmit,
     formState: { isSubmitting },
     reset,
+    getValues,
+    setValue,
   } = useForm();
   const user = useRef(getSession({ key: "current-user", defaultValue: null }));
   const router = useRouter();
@@ -23,6 +26,11 @@ export default function BroadcastPage() {
       return router.push("/admin");
     }
   }, []);
+
+  const insertText = (text) => {
+    const message = getValues("message");
+    setValue("message", message ? `${message}\n\n${text}` : text);
+  };
 
   const sendBroadcast = async ({ subject, message }) => {
     setStatusMessage("");
@@ -89,9 +97,13 @@ export default function BroadcastPage() {
             {...register("message", { required: true })}
           />
         </div>
+        <LibraryPicker
+          authorization={`Basic ${user.current?.username}:${user.current?.password}`}
+          onInsert={insertText}
+        />
         <button className={styles.submitBtn} disabled={isSubmitting}>
           {isSubmitting ? (
-            "جاري الإرسال..."
+            "جارٍ الإرسال..."
           ) : (
             <>
               <SendIcon size={18} /> إرسال الإشعار

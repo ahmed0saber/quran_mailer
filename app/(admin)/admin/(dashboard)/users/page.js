@@ -10,6 +10,7 @@ import CheckCircleIcon from "@/app/components/icons/CheckCircleIcon";
 import ClockIcon from "@/app/components/icons/ClockIcon";
 import CloseIcon from "@/app/components/icons/CloseIcon";
 import TrashIcon from "@/app/components/icons/TrashIcon";
+import { getLanguage, isLanguage, languages } from "@/app/api/data/languages";
 import styles from "./style.module.css";
 
 function UsersPageContent() {
@@ -17,6 +18,7 @@ function UsersPageContent() {
   const [total, setTotal] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
   const [filter, setFilter] = useState("all");
+  const [language, setLanguage] = useState("all");
   const [search, setSearch] = useState("");
   const [showAddModal, setShowAddModal] = useState(false);
   const [newEmail, setNewEmail] = useState("");
@@ -32,12 +34,16 @@ function UsersPageContent() {
   const searchParams = useSearchParams();
   const pathname = usePathname();
   const searchTimeoutRef = useRef(null);
+  // Cancels all requests of the previous filters, including "load more"
+  const requestsRef = useRef(null);
 
   // Initialize state from URL on mount
   useEffect(() => {
     const urlFilter = searchParams.get("filter");
+    const urlLanguage = searchParams.get("language");
     const urlSearch = searchParams.get("search");
     if (urlFilter) setFilter(urlFilter);
+    if (isLanguage(urlLanguage)) setLanguage(urlLanguage);
     if (urlSearch) setSearch(urlSearch);
   }, []);
 
@@ -50,7 +56,8 @@ function UsersPageContent() {
   // Sync state to URL and fetch users
   useEffect(() => {
     const controller = new AbortController();
-    // Reset and fetch whenever filter or search changes
+    requestsRef.current = controller;
+    // Reset and fetch whenever filter, language or search changes
     skipRef.current = 0;
     setUsers([]);
     setHasMore(true);
@@ -62,6 +69,12 @@ function UsersPageContent() {
       params.delete("filter");
     }
 
+    if (language !== "all") {
+      params.set("language", language);
+    } else {
+      params.delete("language");
+    }
+
     if (search) {
       params.set("search", search);
     } else {
@@ -70,17 +83,19 @@ function UsersPageContent() {
 
     router.replace(`${pathname}?${params.toString()}`);
 
-    fetchUsers({ signal: controller.signal, reset: true });
+    fetchUsers({ reset: true });
 
     return () => controller.abort({ message: "Component Unmounted!" });
-  }, [filter, search]);
+  }, [filter, language, search]);
 
-  const fetchUsers = async ({ signal, reset = false } = {}) => {
+  const fetchUsers = async ({ reset = false } = {}) => {
+    const { signal } = requestsRef.current;
     setIsLoading(true);
     try {
       const currentSkip = reset ? 0 : skipRef.current;
       const params = new URLSearchParams({
         filter,
+        language,
         search,
         skip: currentSkip.toString(),
       });
@@ -258,7 +273,7 @@ function UsersPageContent() {
         <div className={styles.toolbarRight}>
           <div className={styles.searchBox}>
             <span className={styles.searchIcon}>
-              <SearchIcon size={18} color="#9ca3af" />
+              <SearchIcon size={18} color="#6b7693" />
             </span>
             <input
               type="text"
@@ -274,8 +289,23 @@ function UsersPageContent() {
               onChange={(e) => setFilter(e.target.value)}
             >
               <option value="all">الكل</option>
-              <option value="verified">مُوثقين</option>
+              <option value="verified">مُوثقون</option>
               <option value="unverified">بانتظار التوثيق</option>
+            </select>
+          </div>
+          <div className={styles.filterBox}>
+            <select
+              className={styles.filterSelect}
+              aria-label="لغة الرسائل"
+              value={language}
+              onChange={(e) => setLanguage(e.target.value)}
+            >
+              <option value="all">كل اللغات</option>
+              {languages.map(({ code, name }) => (
+                <option key={code} value={code}>
+                  {name}
+                </option>
+              ))}
             </select>
           </div>
         </div>
@@ -302,6 +332,7 @@ function UsersPageContent() {
           <thead>
             <tr>
               <th>البريد الإلكتروني</th>
+              <th>اللغة</th>
               <th>الحالة</th>
               <th>الإجراءات</th>
             </tr>
@@ -319,6 +350,7 @@ function UsersPageContent() {
                     <span className={styles.emailText}>{u.email}</span>
                   </div>
                 </td>
+                <td>{getLanguage(u.language).name}</td>
                 <td>
                   <span
                     className={`${styles.statusBadge} ${u.isValid ? styles.statusVerified : styles.statusUnverified}`}
@@ -347,7 +379,7 @@ function UsersPageContent() {
                         }
                       >
                         {verifyingEmail === u.email ? (
-                          "جاري التوثيق..."
+                          "جارٍ التوثيق..."
                         ) : (
                           <>
                             <CheckCircleIcon size={16} /> توثيق
@@ -366,7 +398,7 @@ function UsersPageContent() {
                         }
                       >
                         {unverifyingEmail === u.email ? (
-                          "جاري الإلغاء..."
+                          "جارٍ الإلغاء..."
                         ) : (
                           <>
                             <CloseIcon size={16} /> إلغاء التوثيق
@@ -380,7 +412,7 @@ function UsersPageContent() {
                       disabled={deletingEmail === u.email}
                     >
                       {deletingEmail === u.email ? (
-                        "جاري الحذف..."
+                        "جارٍ الحذف..."
                       ) : (
                         <>
                           <TrashIcon size={16} /> حذف
@@ -403,9 +435,9 @@ function UsersPageContent() {
         {!isLoading && users.length === 0 && (
           <div className={styles.emptyTable}>
             <span className={styles.emptyIcon}>
-              <InboxIcon size={48} color="#9ca3af" />
+              <InboxIcon size={48} color="#6b7693" />
             </span>
-            <p>لا يوجد مستخدمين</p>
+            <p>لا يوجد مستخدمون</p>
           </div>
         )}
       </div>
@@ -466,7 +498,7 @@ function UsersPageContent() {
                   className={styles.modalSubmitBtn}
                   disabled={isAdding}
                 >
-                  {isAdding ? "جاري الإضافة..." : "إضافة المستخدم"}
+                  {isAdding ? "جارٍ الإضافة..." : "إضافة المستخدم"}
                 </button>
                 <button
                   type="button"
