@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<!-- The image shown when a page of the website is shared. After editing it, run: npm run render:og -->
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="utf-8">
+    <title>ذكرنى بالقرآن</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri&family=IBM+Plex+Sans+Arabic:wght@500&family=Reem+Kufi:wght@500&display=block">
+    <!-- The colors, vellum and rosette are those of the website -->
+    <link rel="stylesheet" href="../../app/globals.css">
+    <style>
+        :root {
+            --font-display: "Reem Kufi";
+            --font-text: "IBM Plex Sans Arabic";
+            --font-scripture: "Amiri";
+        }
+
+        body {
+            width: 1200px;
+            height: 630px;
+            min-height: 0;
+            justify-content: space-between;
+            align-items: center;
+            padding: 58px 80px 54px;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        body::after {
+            content: "";
+            position: absolute;
+            inset: 20px;
+            border: 1px solid #d9b45f70;
+        }
+
+        .brand {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            font-family: var(--font-display);
+            font-size: 46px;
+            line-height: 1.4;
+        }
+
+        .brand .rosette {
+            font-size: 25px;
+        }
+
+        .brand .rosette::after {
+            content: "";
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background-color: var(--gold);
+        }
+
+        .ayah {
+            padding: .1em .14em;
+            font-family: var(--font-scripture);
+            font-size: 96px;
+            line-height: 1.65;
+            text-wrap: balance;
+            color: #0000;
+            background: linear-gradient(105deg, #c4973f 0 15%, #e6ca84 38%, #fbf0cd 50%, #e6ca84 62%, #d2a850 85% 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+
+        .tagline {
+            font-size: 34px;
+            font-weight: 500;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+
+<body class="on-indigo">
+    <p class="brand"><span class="rosette"></span>ذكرنى بالقرآن</p>
+    <!-- Surah al-Qamar, ayah 17, copied from our stored text -->
+    <p class="ayah">وَلَقَدۡ یَسَّرۡنَا ٱلۡقُرۡءَانَ لِلذِّكۡرِ فَهَلۡ مِن مُّدَّكِرࣲ</p>
+    <p class="tagline">آية من القرآن، كل يوم فى بريدك</p>
+</body>
+
+</html>
