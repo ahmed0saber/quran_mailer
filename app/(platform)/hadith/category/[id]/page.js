@@ -9,13 +9,13 @@ import styles from "@/app/components/content/style.module.css"
 import PageHeader from "@/app/components/layout/PageHeader"
 
 export async function generateMetadata({ params }) {
-    const category = await getCategory({ id: params.id })
+    const category = await getCategory({ id: (await params).id })
 
     return { title: `${category ? category.title : "الأحاديث"} | ذكرني بالقرآن` }
 }
 
 export default async function HadithCategory({ params, searchParams }) {
-    const category = await getCategory({ id: params.id, page: searchParams.page })
+    const category = await getCategory({ id: (await params).id, page: (await searchParams).page })
     if (!category) {
         notFound()
     }

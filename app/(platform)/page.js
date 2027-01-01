@@ -1,23 +1,11 @@
 import Link from "next/link";
-import dynamic from "next/dynamic";
 import { getHadeeth, hadeethSource } from "@/app/api/utils/content/hadeethenc";
 import { getQuranSource, getSurahContent } from "@/app/api/utils/content/quranenc";
 import SectionIndex from "@/app/components/content/SectionIndex";
 import SourceCredit from "@/app/components/content/SourceCredit";
 import SubscribeForm from "@/app/components/forms/SubscribeForm";
+import QuranSectionLoader from "@/app/components/QuranSection/QuranSectionLoader";
 import styles from "./home.module.css";
-
-const QuranSection = dynamic(
-  () => import("../components/QuranSection/QuranSection"),
-  {
-    loading: () => (
-      <div className="component-loader">
-        <div></div>
-      </div>
-    ),
-    ssr: false,
-  },
-);
 
 const getAyah = async ({ source, surah, ayah }) => {
   const { name, ayahs } = await getSurahContent({ source, surah });
@@ -94,7 +82,7 @@ export default async function Home() {
 
       <section className={`container ${styles.section}`} id="quran">
         <h2>اقرأ القرآن</h2>
-        <QuranSection />
+        <QuranSectionLoader />
       </section>
 
       <section className={`container ${styles.section}`}>

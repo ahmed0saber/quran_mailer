@@ -9,12 +9,12 @@ export const generateStaticParams = () => getQuranSources("translation").map(({ 
 
 const getSource = ({ source }) => getQuranSource("translation", source) || notFound()
 
-export function generateMetadata({ params }) {
-    return { title: `ترجمة المعاني ${getSource(params).languageName} | ذكرني بالقرآن` }
+export async function generateMetadata({ params }) {
+    return { title: `ترجمة المعاني ${getSource(await params).languageName} | ذكرني بالقرآن` }
 }
 
-export default function TranslationSurahs({ params }) {
-    const source = getSource(params)
+export default async function TranslationSurahs({ params }) {
+    const source = getSource(await params)
 
     return (
         <main>

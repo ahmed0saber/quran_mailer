@@ -21,13 +21,13 @@ const getContent = async (params) => {
 }
 
 export async function generateMetadata({ params }) {
-    const { source, surah } = await getContent(params)
+    const { source, surah } = await getContent(await params)
 
     return { title: `${surah.name} - ${source.title} | ذكرني بالقرآن` }
 }
 
 export default async function TafsirSurah({ params }) {
-    const { source, surah } = await getContent(params)
+    const { source, surah } = await getContent(await params)
     const basePath = `/tafsir/${source.slug}`
 
     return (

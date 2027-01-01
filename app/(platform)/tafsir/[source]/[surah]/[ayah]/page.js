@@ -27,7 +27,7 @@ const getContent = async (params) => {
 }
 
 export async function generateMetadata({ params }) {
-    const { source, surah, ayah } = await getContent(params)
+    const { source, surah, ayah } = await getContent(await params)
 
     return {
         title: `الآية ${ayah.number} من ${surah.name} - ${source.title} | ذكرني بالقرآن`,
@@ -36,7 +36,7 @@ export async function generateMetadata({ params }) {
 }
 
 export default async function TafsirAyah({ params }) {
-    const { source, surah, ayah } = await getContent(params)
+    const { source, surah, ayah } = await getContent(await params)
     const surahPath = `/tafsir/${source.slug}/${surah.number}`
 
     return (

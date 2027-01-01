@@ -12,8 +12,9 @@ export const metadata = {
 }
 
 export default async function Hadith({ searchParams }) {
-    const query = typeof searchParams.q === "string" ? searchParams.q.trim().slice(0, 120) : ""
-    const results = query ? await searchHadeeths({ query, page: searchParams.page }) : null
+    const { q, page: requestedPage } = await searchParams
+    const query = typeof q === "string" ? q.trim().slice(0, 120) : ""
+    const results = query ? await searchHadeeths({ query, page: requestedPage }) : null
 
     return (
         <main>

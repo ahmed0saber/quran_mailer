@@ -12,8 +12,9 @@ export const metadata = {
 }
 
 export default async function Library({ searchParams }) {
-    const type = getLibraryType(searchParams.type)
-    const library = await getLibraryItems({ type: type.key, page: searchParams.page })
+    const { type: requestedType, page: requestedPage } = await searchParams
+    const type = getLibraryType(requestedType)
+    const library = await getLibraryItems({ type: type.key, page: requestedPage })
 
     return (
         <main>

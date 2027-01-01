@@ -22,7 +22,7 @@ const formatDay = (date) => new Intl.DateTimeFormat("ar-EG", { dateStyle: "full"
 
 export default async function Archive({ searchParams }) {
     const pagesCount = Math.max(1, Math.ceil(await getSentMessagesCount() / MESSAGES_PER_PAGE))
-    const currentPage = Math.min(parsePage(searchParams.page), pagesCount)
+    const currentPage = Math.min(parsePage((await searchParams).page), pagesCount)
     const sentMessages = await getSentMessages({ skip: (currentPage - 1) * MESSAGES_PER_PAGE, limit: MESSAGES_PER_PAGE })
     const messages = await Promise.all(sentMessages.map(async (message) => ({
         date: message._id,

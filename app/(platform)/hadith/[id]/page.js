@@ -10,13 +10,13 @@ import PageHeader from "@/app/components/layout/PageHeader"
 export const generateStaticParams = () => [{ id: "4560" }]
 
 export async function generateMetadata({ params }) {
-    const hadeeth = await getHadeeth(params.id)
+    const hadeeth = await getHadeeth((await params).id)
 
     return { title: `${hadeeth ? hadeeth.title : "حديث"} | ذكرني بالقرآن` }
 }
 
 export default async function Hadeeth({ params }) {
-    const hadeeth = await getHadeeth(params.id)
+    const hadeeth = await getHadeeth((await params).id)
     if (!hadeeth) {
         notFound()
     }
