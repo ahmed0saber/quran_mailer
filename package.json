@@ -14,7 +14,7 @@
     "render:og": "node tasks/render-og-image.js"
   },
   "dependencies": {
-    "mongodb": "^6.3.0",
+    "mongodb": "^7.10.1",
     "next": "^16.5.3",
     "nodemailer": "^11.4.1",
     "react": "^19.3.1",
