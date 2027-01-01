@@ -58,7 +58,7 @@ export default function Footer() {
             </div>
             <div className={`container ${styles.footerCredits}`}>
                 <p>المحتوى الإسلامي فى هذا الموقع متاح من خلال <Link href="/partners">شركائنا</Link></p>
-                <p>أنشأ الموقع <a href="https://ahmed0saber-posts.onrender.com" target="_blank" rel="noopener">أحمد صابر</a></p>
+                <p>أنشأ الموقع <a href="https://ahmed0saber.pages.dev" target="_blank" rel="noopener">أحمد صابر</a></p>
             </div>
         </footer>
     )
