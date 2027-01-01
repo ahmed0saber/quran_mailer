@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Portfolio: Under the hood</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;600&family=Reem+Kufi:wght@500;600&display=block">
+    <link rel="stylesheet" href="../app/globals.css">
+    <link rel="stylesheet" href="portfolio.css">
+</head>
+
+<body>
+    <section class="intro on-indigo">
+        <div class="brand"><img src="../app/icon.svg" alt=""><div>Quran Mailer<small lang="ar" dir="rtl">ذكرني بالقرآن</small></div></div>
+        <p class="eyebrow">Under the hood</p>
+        <h1>How it is <em>built</em></h1>
+        <p class="lead">A full-stack Next.js app with its own design, styled in plain CSS with no UI library.</p>
+        <div class="chips"><span>Next.js</span><span>React</span><span>JavaScript</span><span>MongoDB</span><span>Nodemailer</span><span>CSS Modules</span><span>Jest</span><span>GitHub Actions</span><span>Vercel</span></div>
+        <p class="url">quran-mailer.vercel.app</p>
+    </section>
+
+    <section class="stage cards">
+        <article class="card"><span class="icon"><svg class="ic" data-icon="layers"></svg></span><div><h3>Next.js 16 and React 19</h3><p>App Router pages and API routes in one JavaScript project.</p></div></article>
+
+        <article class="card"><span class="icon"><svg class="ic" data-icon="database"></svg></span><div><h3>MongoDB</h3><p>Stores subscribers, logs and the record of each daily message.</p></div></article>
+
+        <article class="card"><span class="icon"><svg class="ic" data-icon="clock"></svg></span><div><h3>Vercel Cron</h3><p>One protected route picks the verse and sends the emails.</p></div></article>
+
+        <article class="card"><span class="icon"><svg class="ic" data-icon="mail"></svg></span><div><h3>One email per language</h3><p>Sent in BCC with Nodemailer. If one fails, the others still go.</p></div></article>
+
+        <article class="card"><span class="icon"><svg class="ic" data-icon="lock"></svg></span><div><h3>Signed links</h3><p>HMAC tokens protect unsubscribing and language changes.</p></div></article>
+
+        <article class="card"><span class="icon"><svg class="ic" data-icon="note"></svg></span><div><h3>Content as JSON</h3><p>Import scripts store the Quran and hadith texts in the repository.</p></div></article>
+
+        <article class="card"><span class="icon"><svg class="ic" data-icon="repeat"></svg></span><div><h3>Weekly content check</h3><p>GitHub Actions opens an issue when a source has a new version.</p></div></article>
+
+        <article class="card"><span class="icon"><svg class="ic" data-icon="check"></svg></span><div><h3>Jest tests</h3><p>Run on every push to main and every pull request.</p></div></article>
+    </section>
+    <script src="icons.js"></script>
+</body>
+
+</html>

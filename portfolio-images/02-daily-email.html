@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Portfolio: The daily email</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;600&family=Reem+Kufi:wght@500;600&display=block">
+    <link rel="stylesheet" href="../app/globals.css">
+    <link rel="stylesheet" href="portfolio.css">
+</head>
+
+<body>
+    <section class="intro on-indigo">
+        <div class="brand"><img src="../app/icon.svg" alt=""><div>Quran Mailer<small lang="ar" dir="rtl">ذكرني بالقرآن</small></div></div>
+        <p class="eyebrow">The daily email</p>
+        <h1>One verse, <em>explained</em></h1>
+        <p class="lead">The Arabic email carries a verse, its tafsir, and a hadith with its grade and source.</p>
+        <ul class="points">
+            <li><span class="icon"><svg class="ic" data-icon="repeat"></svg></span><div><b>No early repeats</b><span>A verse returns only after the whole list</span></div></li>
+            <li><span class="icon"><svg class="ic" data-icon="clock"></svg></span><div><b>Sent by a daily cron job</b><span>Every day at 05:00 UTC</span></div></li>
+            <li><span class="icon"><svg class="ic" data-icon="book"></svg></span><div><b>Always credited</b><span>Source, version and partner, by the text</span></div></li>
+            <li><span class="icon"><svg class="ic" data-icon="logout"></svg></span><div><b>Easy to leave</b><span>Every email has an unsubscribe link</span></div></li>
+        </ul>
+        <p class="url">quran-mailer.vercel.app</p>
+    </section>
+
+    <section class="stage">
+        <div class="crop" style="left: 0px; top: 24px; width: 350px; height: 440px; --s: 0.547; --x: 40; --y: 0; --page: 720">
+            <img src="shots/email-ar.png" alt="">
+        </div>
+
+        <div class="crop" style="left: 364px; top: 250px; width: 350px; height: 346px; --s: 0.547; --x: 40; --y: 803; --page: 720">
+            <img src="shots/email-ar.png" alt="">
+        </div>
+
+        <p class="callout" style="left: 20px; top: 8px"><b>1</b>The verse and its tafsir</p>
+
+        <p class="callout" style="left: 384px; top: 234px"><b>2</b>The hadith of the day</p>
+    </section>
+    <script src="icons.js"></script>
+</body>
+
+</html>

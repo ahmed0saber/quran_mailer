@@ -1,0 +1,332 @@
+/* Portfolio images: 1200x750 CSS px (16:10), rendered at 2x.
+   Built on app/globals.css, which has the colors, the vellum and the beads of the website.
+   As on the website, gold lettering is only for the text of the Quran. */
+:root {
+    --font-display: "Reem Kufi";
+    --font-text: "IBM Plex Sans", "IBM Plex Sans Arabic";
+}
+
+html,
+body {
+    width: 1200px;
+    height: 750px;
+    min-height: 0;
+    overflow: hidden;
+}
+
+body {
+    display: block;
+    direction: ltr;
+    background-color: #dfe5f2;
+    line-height: 1.4;
+}
+
+/* ---------- Left panel ---------- */
+
+.intro {
+    position: absolute;
+    inset: 0 auto 0 0;
+    display: flex;
+    flex-direction: column;
+    width: 412px;
+    padding: 44px 34px 44px 48px;
+}
+
+.intro::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: -3px;
+    width: 6px;
+    height: 100%;
+    background: radial-gradient(circle, var(--gold) 1.6px, #0000 2.1px) 50% 0 / 6px 11px repeat-y;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-display);
+    font-size: 25px;
+    line-height: 1.2;
+}
+
+.brand img {
+    width: 46px;
+    height: 46px;
+}
+
+.brand small {
+    display: block;
+    color: var(--silver);
+    font-size: 15px;
+}
+
+.eyebrow {
+    margin-top: 38px;
+    color: var(--silver);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+}
+
+h1 {
+    margin-top: 8px;
+    font-size: 40px;
+    font-weight: 600;
+    line-height: 1.14;
+}
+
+h1 em {
+    font-style: normal;
+    background: linear-gradient(#0000 84%, var(--gold) 84% 91%, #0000 91%);
+}
+
+.lead {
+    margin-top: 14px;
+    color: var(--silver);
+    font-size: 17px;
+    line-height: 1.42;
+    text-wrap: pretty;
+}
+
+.points {
+    display: grid;
+    gap: 14px;
+    margin-top: 24px;
+}
+
+.points li {
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    gap: 12px;
+}
+
+.icon {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--rule-dark);
+    border-radius: 2px;
+    background-color: #ffffff12;
+    color: var(--gold);
+    font-size: 17px;
+}
+
+.ic {
+    width: 1em;
+    height: 1em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.points b {
+    display: block;
+    font-size: 15.5px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.points span:not(.icon) {
+    display: block;
+    margin-top: 2px;
+    color: var(--silver);
+    font-size: 13.5px;
+    line-height: 1.3;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 20px;
+    margin-top: 26px;
+}
+
+.stats div {
+    padding-top: 10px;
+    border-top: 1px solid var(--rule-dark);
+}
+
+.stats strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 1.1;
+}
+
+.stats span {
+    color: var(--silver);
+    font-size: 14px;
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 26px;
+}
+
+.chips span {
+    padding: 5px 11px;
+    border: 1px solid var(--rule-dark);
+    border-radius: 2px;
+    background-color: #ffffff12;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.url {
+    margin-top: auto;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* ---------- Right side: screenshots ---------- */
+
+.stage {
+    position: absolute;
+    top: 42px;
+    left: 446px;
+    width: 714px;
+    height: 666px;
+}
+
+.browser,
+.crop {
+    position: absolute;
+    overflow: hidden;
+    border: 1px solid #c3cce0;
+    border-radius: 4px;
+    background: var(--sheet);
+    box-shadow: 0 22px 46px #0a12302e, 0 3px 10px #0a123014;
+}
+
+.bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 30px;
+    padding: 0 12px;
+    background: #f7f9fd;
+}
+
+.bar i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #c3cce0;
+}
+
+.bar span {
+    min-width: 260px;
+    margin: 0 auto;
+    padding: 2px 12px;
+    border: 1px solid #d5dae8;
+    border-radius: 2px;
+    background: var(--sheet);
+    color: var(--muted);
+    font-size: 11px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* Keeps the address in the middle, opposite the three dots */
+.bar::after {
+    content: "";
+    width: 39px;
+}
+
+.browser img {
+    display: block;
+    width: 100%;
+}
+
+/* A part of a page: --s is the scale, --x and --y the point of the page at the top left corner,
+   and --page the width of the page */
+.crop img {
+    position: absolute;
+    top: calc(var(--y, 0) * var(--s) * -1px);
+    left: calc(var(--x, 0) * var(--s) * -1px);
+    width: calc(var(--page, 1440) * var(--s) * 1px);
+}
+
+.callout {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-right: 14px;
+    border-radius: 2px;
+    background: var(--indigo-950);
+    color: var(--ivory);
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 32px;
+    white-space: nowrap;
+    box-shadow: 0 10px 22px #0a123040;
+}
+
+.callout b {
+    width: 32px;
+    border-radius: 2px 0 0 2px;
+    background: var(--gold);
+    color: var(--indigo-950);
+    text-align: center;
+}
+
+.sample {
+    position: absolute;
+    right: 40px;
+    bottom: 12px;
+    width: auto;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* ---------- Cards of the last image ---------- */
+
+.cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: 1fr;
+    gap: 14px;
+}
+
+.card {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 14px;
+    align-items: center;
+    padding: 14px 18px;
+    border: 1px solid #c3cce0;
+    border-radius: 4px;
+    background: var(--sheet);
+    box-shadow: 0 12px 28px #0a123012;
+}
+
+.card .icon {
+    width: 40px;
+    height: 40px;
+    background-color: var(--indigo-900);
+    font-size: 20px;
+}
+
+.card h3 {
+    font-family: var(--font-text);
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+.card p {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.38;
+}
