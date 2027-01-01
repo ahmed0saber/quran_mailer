@@ -19,6 +19,8 @@
 .quran-section-popup.active {
     visibility: visible;
     opacity: 1;
+    /* Visible at once, so that the close button can take the focus */
+    transition: opacity .35s;
 }
 
 .reader-bar {
@@ -49,9 +51,30 @@
     color: var(--ivory);
 }
 
+.reader-bar button:disabled {
+    visibility: hidden;
+}
+
 .reader-bar p {
     font-family: var(--font-scripture), serif;
     font-size: 21px;
+}
+
+/* Fills the screen under the bar while the surah is loading, or if it fails */
+.reader-message {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+    min-height: calc(100svh - 69px);
+    padding: 24px;
+    text-align: center;
+    color: var(--ivory);
+}
+
+.reader-message.component-loader div {
+    background-color: var(--gold);
 }
 
 .popup-content {

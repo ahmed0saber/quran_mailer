@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { removeBasmala } from '@/app/api/utils/content/ayah-text';
 import contentStyles from '../content/style.module.css';
 import normalizeArabic from './arabic-normalizer';
@@ -15,7 +15,9 @@ const hasBasmalaLine = (surah) => surah !== 1 && surah !== 9;
 
 export default function QuranSection() {
     const [surahs, setSurahs] = useState([]);
+    // The reader opens as soon as a surah is clicked, and "ayahs" are added once they are loaded
     const [selectedSurah, setSelectedSurah] = useState(null);
+    const surahRequest = useRef(null);
     const [searchQuery, setSearchQuery] = useState("");
     const [selectedAyah, setSelectedAyah] = useState(null);
     const [sourceKey, setSourceKey] = useState("arabic_moyassar");
@@ -36,22 +38,39 @@ export default function QuranSection() {
 
     const handleSurahClick = async (index) => {
         const SURAH_API_ENDPOINT = `/api/surah-ayahs/${index + 1}`;
+        const surah = { number: index + 1, name: surahs[index].name };
+        const request = new AbortController();
+        surahRequest.current?.abort();
+        surahRequest.current = request;
+
+        document.body.classList.add("no-scroll");
+        setSelectedSurah(surah);
+
         try {
-            const response = await fetch(SURAH_API_ENDPOINT);
+            const response = await fetch(SURAH_API_ENDPOINT, { signal: request.signal });
+            if (!response.ok) {
+                throw new Error(`Unexpected status: ${response.status}`);
+            }
             const data = await response.json();
 
             if (index > 0) {
                 data.ayahs[0].text = data.ayahs[0].text.replace("بِسۡمِ ٱللَّهِ ٱلرَّحۡمَـٰنِ ٱلرَّحِیمِ ", "")
             }
 
-            document.body.classList.add("no-scroll");
-            setSelectedSurah({ ...data, number: index + 1 });
+            if (!request.signal.aborted) {
+                setSelectedSurah({ ...data, number: index + 1 });
+            }
         } catch (error) {
+            // The reader was closed before the surah was loaded
+            if (request.signal.aborted) return;
+
             console.error("Error fetching surah details:", error);
+            setSelectedSurah({ ...surah, hasError: true });
         }
     };
 
     const closePopup = () => {
+        surahRequest.current?.abort();
         setSelectedSurah(null);
         setSelectedAyah(null);
         document.body.classList.remove("no-scroll");
@@ -114,17 +133,29 @@ export default function QuranSection() {
                             <div className="container">
                                 <button type="button" autoFocus onClick={closePopup}>إغلاق</button>
                                 <p>{selectedSurah.name}</p>
-                                <button type="button" onClick={() => window.print()}>طباعة</button>
+                                <button type="button" disabled={!selectedSurah.ayahs} onClick={() => window.print()}>طباعة</button>
                             </div>
                         </div>
-                        <div className="popup-content">
-                            <div className="surah-name">
-                                <h2>{selectedSurah.name}</h2>
-                                <div className="beads" />
-                                {hasBasmalaLine(selectedSurah.number) && <p>{BASMALA}</p>}
+                        {selectedSurah.ayahs ? (
+                            <div className="popup-content">
+                                <div className="surah-name">
+                                    <h2>{selectedSurah.name}</h2>
+                                    <div className="beads" />
+                                    {hasBasmalaLine(selectedSurah.number) && <p>{BASMALA}</p>}
+                                </div>
+                                {selectedSurah.ayahs.map(ayah => <Ayah key={ayah.numberInSurah} ayah={ayah} isSelected={ayah.numberInSurah === selectedAyah} onHighlight={handleAyahHighlight} />)}
                             </div>
-                            {selectedSurah.ayahs.map(ayah => <Ayah key={ayah.numberInSurah} ayah={ayah} isSelected={ayah.numberInSurah === selectedAyah} onHighlight={handleAyahHighlight} />)}
-                        </div>
+                        ) : selectedSurah.hasError ? (
+                            <div className="reader-message" role="alert">
+                                <p>تعذر تحميل السورة. تحقق من اتصالك بالإنترنت ثم حاول مرة أخرى.</p>
+                                <button type="button" className="btn" onClick={() => handleSurahClick(selectedSurah.number - 1)}>إعادة المحاولة</button>
+                            </div>
+                        ) : (
+                            <div className="reader-message component-loader" role="status">
+                                <div />
+                                <p>جارٍ تحميل السورة...</p>
+                            </div>
+                        )}
                     </>
                 )}
             </div>
