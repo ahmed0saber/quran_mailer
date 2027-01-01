@@ -1,6 +1,14 @@
+import Link from "next/link";
+
 export default function Footer() {
     return (
         <footer className="footer">
+            <p>
+                المحتوى الإسلامي فى قسم استكشف متاح من خلال
+                <Link href="/partners">
+                    شركائنا
+                </Link>
+            </p>
             <p>
                 تم إنشاء الموقع بواسطة
                 <a href="https://ahmed0saber-posts.onrender.com" target="_blank">

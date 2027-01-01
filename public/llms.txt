@@ -9,6 +9,11 @@ The project is built with Next.js, uses MongoDB Atlas for subscriber storage, No
 ## Pages
 
 - [Home](https://quran-mailer.vercel.app/): Overview of the service and an in-page Quran reader listing all surahs and their ayahs
+- [Tafsir](https://quran-mailer.vercel.app/tafsir): Quran surahs with the tafsir of each ayah
+- [Hadith](https://quran-mailer.vercel.app/hadith): Explained hadiths in Arabic, by category, with search
+- [Translations](https://quran-mailer.vercel.app/translations): Translations of the meanings of the Quran
+- [Library](https://quran-mailer.vercel.app/library): Islamic books, articles, audio, videos and sermons from IslamHouse.com
+- [Partners](https://quran-mailer.vercel.app/partners): Who provides the tafsir, translations, hadiths and library
 - [Subscribe](https://quran-mailer.vercel.app/subscribe): Enter an email address to subscribe to the daily verse
 - [Unsubscribe](https://quran-mailer.vercel.app/unsubscribe): Request an unsubscribe link by email
 - [Contact](https://quran-mailer.vercel.app/contact): Send a message to the maintainers

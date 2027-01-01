@@ -18,6 +18,12 @@ export default function Navbar() {
                     <Link href="/" className={pathname === "/" ? "active" : ""}>
                         الرئيسية
                     </Link>
+                    <Link href="/explore" className={pathname === "/explore" ? "active" : ""}>
+                        استكشف
+                    </Link>
+                    <Link href="/partners" className={pathname === "/partners" ? "active" : ""}>
+                        شركاؤنا
+                    </Link>
                     <Link href="/contact" className={pathname === "/contact" ? "active" : ""}>
                         تواصل معنا
                     </Link>

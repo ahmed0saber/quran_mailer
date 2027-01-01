@@ -1,0 +1,16 @@
+const SHADDA = /\u0651/g
+
+// Our Quran text has the basmala at the start of the first ayah of each surah.
+// It is an ayah only in Al-Fatihah, so it is removed when ayahs are shown one by one.
+// Surahs 95 and 97 write its first word with a shadda, so shaddas are ignored here.
+const removeBasmala = (text, basmala) => {
+    const words = text.trim().split(" ")
+    const basmalaWords = basmala.trim().split(" ")
+    const startsWithBasmala = basmalaWords.every((word, index) => (
+        words[index]?.replace(SHADDA, "") === word.replace(SHADDA, "")
+    ))
+
+    return startsWithBasmala ? words.slice(basmalaWords.length).join(" ") : text.trim()
+}
+
+module.exports = { removeBasmala }

@@ -1,0 +1,161 @@
+@import url('https://fonts.googleapis.com/css2?family=Amiri&display=swap');
+
+.page {
+    color: #323232;
+    padding-block: 24px 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.page ul {
+    list-style: none;
+}
+
+.page h2 {
+    font-size: 22px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr));
+    gap: 12px;
+}
+
+.list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.card {
+    display: block;
+    height: 100%;
+    padding: 16px;
+    line-height: 1.8;
+    background-color: #fbfbfb;
+    box-shadow: 0px 0px 2px 2px #32323212;
+    border-radius: 4px;
+    overflow-wrap: anywhere;
+}
+
+a.card:hover {
+    background-color: #f1f1f1;
+}
+
+.card h2,
+.card h3 {
+    font-size: 18px;
+}
+
+.surahCard {
+    font-family: 'Amiri', serif;
+    font-size: 22px;
+    text-align: center;
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.chip {
+    padding: 4px 14px;
+    border: 1px solid #32323250;
+    border-radius: 4px;
+}
+
+.chip:hover {
+    background-color: #f1f1f1;
+}
+
+.chipActive {
+    color: #FEFEFE;
+    background-color: #323232;
+}
+
+.chipActive:hover {
+    background-color: #323232;
+}
+
+.pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+}
+
+.ayahBlock {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-block: 20px;
+    border-bottom: 1px solid #32323232;
+}
+
+.arabic {
+    font-family: 'Amiri', serif;
+    font-size: 26px;
+    line-height: 2.1;
+}
+
+.text {
+    font-size: 18px;
+    line-height: 1.9;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.footnotes {
+    font-size: 15px;
+    line-height: 1.8;
+    white-space: pre-line;
+    color: #555;
+}
+
+.credit {
+    padding: 12px 16px;
+    font-size: 15px;
+    line-height: 1.9;
+    background-color: #f1f8f2;
+    border: 1px solid #28a74560;
+    border-radius: 4px;
+}
+
+.credit a,
+.link {
+    color: #0062cc;
+}
+
+.credit a:hover,
+.link:hover {
+    text-decoration: underline;
+}
+
+.search {
+    display: flex;
+    gap: 8px;
+}
+
+.muted {
+    font-size: 15px;
+    color: #555;
+}
+
+.page a:focus-visible,
+.page button:focus-visible,
+.page summary:focus-visible {
+    outline: 2px solid #0062cc;
+    outline-offset: 2px;
+}
+
+.page summary {
+    cursor: pointer;
+}
+
+.audio {
+    width: 100%;
+    max-width: 400px;
+}

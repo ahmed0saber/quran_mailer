@@ -14,6 +14,12 @@ The project is deployed on [Vercel](https://vercel.com/) and uses [Vercel Cron J
 - Random selection of Quranic verses
 - Simple and user-friendly interface
 - Ability to read Quran through website
+- Quran tafsir, translations of the meanings, and explained hadiths
+- Library of Islamic books, articles, audio, videos and sermons
+
+## Partners
+
+The tafsir, translations, hadiths and library are provided through our partner [IslamHouse.com](https://islamhouse.com) and its projects [QuranEnc.com](https://quranenc.com) and [HadeethEnc.com](https://hadeethenc.com). This content is not covered by this project's MIT license: keep it exactly as published, and keep its credit next to it. See the [partners page](https://quran-mailer.vercel.app/partners).
 
 ## Installation
 
@@ -76,6 +82,14 @@ npm run test
 
 ```
 npm run get:surahs
+```
+
+9. Update the partner content when needed (the hadith import and the check need Node.js 22.13 or newer):
+
+```
+npm run check:content
+npm run import:quranenc
+npm run import:hadeethenc
 ```
 
 ## Usage
