@@ -49,7 +49,7 @@ Effort: S = small, M = medium, L = large, relative to each other.
 
 | Condition | How we meet it |
 |---|---|
-| Text stays exactly as published | Import by script, never edit by hand, never shorten. Escape for HTML only when displaying. |
+| Text stays exactly as published | Import by script, never edit by hand, never shorten. Exception: the typos in `tasks/content/corrections.js`, which QuranEnc allowed us to fix until they do. Escape for HTML only when displaying. |
 | Free for every subscriber | No paid tier for this content. |
 | Source is inside the message, next to the text | One shared credit helper (N1). A footer or "About" page is not enough. |
 | Translation credit | Name + version + "Source: QuranEnc.com" |

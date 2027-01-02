@@ -21,7 +21,7 @@ The project is deployed on [Vercel](https://vercel.com/) and uses [Vercel Cron J
 
 ## Partners
 
-The tafsir, translations, hadiths and library are provided through our partner [IslamHouse.com](https://islamhouse.com) and its projects [QuranEnc.com](https://quranenc.com) and [HadeethEnc.com](https://hadeethenc.com). This content is not covered by this project's MIT license: keep it exactly as published, and keep its credit next to it. See the [partners page](https://quran-mailer.vercel.app/partners).
+The tafsir, translations, hadiths and library are provided through our partner [IslamHouse.com](https://islamhouse.com) and its projects [QuranEnc.com](https://quranenc.com) and [HadeethEnc.com](https://hadeethenc.com). This content is not covered by this project's MIT license: keep it exactly as published, and keep its credit next to it. The only exception is the list of typos in `tasks/content/corrections.js`, which QuranEnc allowed us to fix until they do; the import applies it. See the [partners page](https://quran-mailer.vercel.app/partners).
 
 ## Installation
 

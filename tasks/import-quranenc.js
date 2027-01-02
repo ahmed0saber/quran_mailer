@@ -1,6 +1,7 @@
 const fs = require("fs")
 const path = require("path")
 const { QURANENC_CONTENT, QURANENC_API } = require("./content/config")
+const { applyCorrections } = require("./content/corrections")
 const { fetchJson } = require("./content/fetch")
 const { DATA_DIR, readSources, writeSources } = require("./content/sources-file")
 
@@ -16,7 +17,7 @@ const downloadSurahs = async (key) => {
         const numbers = Array.from({ length: SURAHS_PER_BATCH }, (_, index) => start + index).filter(number => number <= SURAHS_COUNT)
         const batch = await Promise.all(numbers.map(number => fetchJson(`${QURANENC_API}/translation/sura/${key}/${number}`)))
 
-        // The text must stay exactly as published, so it is saved without any change
+        // The text must stay as published. Only the typos listed in corrections.js are fixed, when it is saved.
         surahs.push(...batch.map(({ result }) => result.map(({ aya, translation, footnotes }) => ({
             ayah: Number(aya),
             text: translation,
@@ -56,8 +57,13 @@ const importQuranEnc = async () => {
 
         const directory = path.join(DATA_DIR, "quranenc", key)
         fs.mkdirSync(directory, { recursive: true })
-        surahs.forEach((ayahs, index) => {
-            fs.writeFileSync(path.join(directory, `${index + 1}.json`), JSON.stringify(ayahs))
+        surahs.forEach((published, index) => {
+            const surah = index + 1
+            const { ayahs, unused } = applyCorrections(key, surah, published)
+            fs.writeFileSync(path.join(directory, `${surah}.json`), JSON.stringify(ayahs))
+            unused.forEach(({ ayah }) => {
+                console.warn(`The typo in ${key} ${surah}:${ayah} was not found. Check the text, then remove it from tasks/content/corrections.js`)
+            })
         })
 
         sources.push({

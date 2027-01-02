@@ -13,6 +13,7 @@ const { paginate } = require("./pagination")
 const dataDirectory = path.join(__dirname, "../../data")
 const readJson = (file) => JSON.parse(fs.readFileSync(path.join(dataDirectory, file), "utf8"))
 const getSource = (key) => contentSources.quranenc.find(source => source.key === key)
+const { QURANENC_CORRECTIONS, applyCorrections } = require("../../../../tasks/content/corrections")
 
 describe("partner content - quranenc", () => {
     it.each(contentSources.quranenc.map(({ key }) => key))("%s should be complete and match the ayahs of every surah", (key) => {
@@ -34,6 +35,30 @@ describe("partner content - quranenc", () => {
         const enabledKeys = QURANENC_CONTENT.filter(({ enabled }) => enabled).map(({ key }) => key)
         expect(contentSources.quranenc.map(({ key }) => key)).toEqual(enabledKeys)
         expect(fs.readdirSync(path.join(dataDirectory, "quranenc")).sort()).toEqual([...enabledKeys].sort())
+    })
+})
+
+describe("partner content - corrections", () => {
+    test.each(QURANENC_CORRECTIONS)("$key $surah:$ayah is corrected in the stored text", ({ key, surah, ayah, field, from, to }) => {
+        const stored = require(`../../data/quranenc/${key}/${surah}.json`).find(item => item.ayah === ayah)
+
+        expect(stored[field]).toContain(to)
+        expect(stored[field]).not.toContain(from)
+    })
+
+    test("should only change the listed typo, and report the ones not found", () => {
+        const corrections = [
+            { key: "a", surah: 1, ayah: 2, field: "text", from: "typo", to: "fixed" },
+            { key: "a", surah: 1, ayah: 1, field: "footnotes", from: "typo", to: "fixed" },
+            { key: "b", surah: 1, ayah: 1, field: "text", from: "typo", to: "fixed" },
+        ]
+        const published = [{ ayah: 1, text: "a typo" }, { ayah: 2, text: "a typo here" }]
+
+        expect(applyCorrections("a", 1, published, corrections)).toEqual({
+            ayahs: [{ ayah: 1, text: "a typo" }, { ayah: 2, text: "a fixed here" }],
+            unused: [corrections[1]],
+        })
+        expect(published[1].text).toBe("a typo here")
     })
 })
 
